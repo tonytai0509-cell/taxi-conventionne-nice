@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Recherche ChatGPT (OpenAI) : permet au site d'apparaître dans les réponses avec un lien.
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://taxi-conventionne06.fr/sitemap.xml
