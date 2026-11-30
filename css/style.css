@@ -1361,3 +1361,4 @@ body.saisie-adresse .mobile-action-bar { display: none !important; }
 .fenetre-resa-pied a { color: #d7ae55; font-weight: 700; }
 @media (min-width: 700px) { .fenetre-resa { margin: auto; height: 86vh; border-radius: 22px; } }
 body.resa-ouverte { overflow: hidden; }
+.carte-resa-avertissement { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(215,174,85,.3); font-size: .85rem; color: #e8c97a; }
