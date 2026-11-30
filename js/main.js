@@ -568,6 +568,7 @@
   var taxi = route.querySelector(".route-taxi-voiture");
   var stop = route.querySelector(".route-taxi-stop");
   var marquage = route.querySelector(".route-taxi-marquage");
+  var bientot = route.querySelector(".route-taxi-bientot");
   var trace = route.querySelector(".route-taxi-trace");
   var phares = document.createElement("span");
   phares.className = "route-taxi-phares";
@@ -590,6 +591,12 @@
     if (avance >= 1 || cible < y) y = cible;
     y = Math.max(70, Math.min(window.innerHeight - 40, y));
     taxi.style.transform = "translateY(" + y + "px) rotate(180deg)";
+    // Panneau « BIENTÔT ARRIVÉ » peint sur la route, juste avant le STOP : il s'allume
+    // quand le taxi approche, puis s'éteint une fois le taxi passé dessus.
+    var hb = bientot.offsetHeight || 140;
+    var haut = cible - 14 - hb;
+    bientot.style.transform = "translateY(" + haut + "px)";
+    bientot.classList.toggle("on", y < haut + 6 && cible - y < 420);
     trace.style.height = (y + 16) + "px";
     phares.style.transform = "translateY(" + (y + 30) + "px)";
   }
