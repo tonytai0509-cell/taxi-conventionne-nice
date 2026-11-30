@@ -573,8 +573,12 @@
   phares.className = "route-taxi-phares";
   route.appendChild(phares);
   var enAttente = false;
+  var hero = document.querySelector(".hero-v2");
   function placer() {
     enAttente = false;
+    // La route n'apparaît qu'une fois le premier écran dépassé (le haut de page reste propre).
+    var seuil = hero ? hero.offsetTop + hero.offsetHeight * 0.6 : window.innerHeight * 0.6;
+    route.classList.toggle("visible", window.scrollY > seuil);
     var r = btn.getBoundingClientRect();
     var centre = r.top + r.height / 2;
     stop.style.transform = "translateY(" + (centre - 10) + "px)";
