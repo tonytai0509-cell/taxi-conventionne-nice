@@ -27,7 +27,7 @@ const ENTETES_SECURITE = {
     "font-src 'self' https://fonts.gstatic.com; " +
     "img-src 'self' https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net; " +
     "connect-src 'self' https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net; " +
-    "frame-src https://www.openstreetmap.org https://caree.fr; base-uri 'self'; form-action 'self'; " +
+    "frame-src https://www.openstreetmap.org https://caree.fr https://*.caree.fr; base-uri 'self'; form-action 'self'; " +
     "object-src 'none'; frame-ancestors 'none'",
 };
 

@@ -1336,3 +1336,5 @@ body.saisie-adresse .mobile-action-bar { display: none !important; }
 .reserve-caree { width: 100%; }
 .reserve-caree iframe { display: block; width: 100%; height: 760px; border: 0; border-radius: 16px; background: #fff; }
 @media (max-width: 720px) { .reserve-caree iframe { height: 820px; } }
+.reserve-caree-secours { margin: 10px 0 0; text-align: center; font-size: 0.95rem; }
+.reserve-caree-secours a { font-weight: 700; text-decoration: underline; }
