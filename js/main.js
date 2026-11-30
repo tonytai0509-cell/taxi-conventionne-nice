@@ -602,6 +602,7 @@
     route.style.setProperty("--decal", (window.scrollY * 0.6) + "px");
     // Arrivée au STOP : appel de phares et reflet doré sur le bouton (une fois par arrivée).
     var arrive = Math.abs(y - cible) < 2 && r.top > 60 && r.bottom < window.innerHeight;
+    route.classList.toggle("a-l-arret", Math.abs(y - cible) < 2);
     if (arrive && !dejaArrive) {
       dejaArrive = true;
       route.classList.add("arrivee");
