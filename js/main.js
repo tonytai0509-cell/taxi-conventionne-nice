@@ -557,3 +557,32 @@
   fenetre.querySelector("[data-fermer-resa]").addEventListener("click", function () { fenetre.close(); });
   fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
 })();
+
+// Petit taxi : il descend la route du bord droit au rythme du défilement
+// et s'arrête à hauteur du bouton « Réserver maintenant ».
+(function () {
+  var route = document.querySelector(".route-taxi");
+  var btn = document.querySelector(".carte-resa-bouton");
+  if (!route || !btn) return;
+  var taxi = route.querySelector(".route-taxi-voiture");
+  var bulle = document.querySelector(".route-taxi-arrive");
+  var enAttente = false;
+  function placer() {
+    enAttente = false;
+    var r = btn.getBoundingClientRect();
+    var cible = r.top + r.height / 2 - 16;
+    var finDefilement = Math.max(1, r.top + window.scrollY - window.innerHeight * 0.5);
+    var avance = Math.min(1, window.scrollY / finDefilement);
+    var y = 70 + avance * (window.innerHeight * 0.45);
+    if (avance >= 1 || cible < y) y = cible;
+    y = Math.max(70, Math.min(window.innerHeight - 40, y));
+    taxi.style.transform = "translateY(" + y + "px)";
+    var arrive = Math.abs(y - cible) < 6 && r.top < window.innerHeight && r.bottom > 0;
+    bulle.classList.toggle("on", arrive);
+    bulle.style.top = (y - 34) + "px";
+  }
+  function demander() { if (!enAttente) { enAttente = true; window.requestAnimationFrame(placer); } }
+  window.addEventListener("scroll", demander, { passive: true });
+  window.addEventListener("resize", demander);
+  placer();
+})();

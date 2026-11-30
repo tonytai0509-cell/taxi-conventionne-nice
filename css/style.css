@@ -1376,3 +1376,15 @@ body.resa-ouverte { overflow: hidden; }
 .carte-resa .carte-resa-etapes b { color: #d7ae55; font-weight: 800; font-size: 1.2rem; }
 .carte-resa-avertissement { border-top: 0; padding-top: 0; margin-top: 8px; font-size: .8rem; }
 @media (min-width: 900px) { .carte-resa-photo img { height: 340px; } }
+
+/* Petit taxi qui descend une route sur le bord droit pendant le défilement (accueil, téléphone) */
+.route-taxi, .route-taxi-arrive { display: none; }
+@media (max-width: 720px) {
+  .route-taxi { display: block; position: fixed; top: 0; bottom: 0; right: 3px; width: 20px; z-index: 40; pointer-events: none; }
+  .route-taxi::before { content: ""; position: absolute; inset: 0 6px; border-radius: 6px; background: rgba(11,31,58,.85); box-shadow: 0 0 0 1px rgba(215,174,85,.35); }
+  .route-taxi::after { content: ""; position: absolute; top: 0; bottom: 0; left: 9px; width: 2px; background: repeating-linear-gradient(#d7ae55 0 8px, transparent 8px 18px); }
+  .route-taxi-voiture { position: absolute; left: 1px; top: 0; width: 18px; height: 31px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+  .route-taxi-arrive { display: block; position: fixed; right: 26px; z-index: 41; background: #0b1f3a; color: #f5dc94; font: 700 12px Inter, Arial, sans-serif; padding: 6px 10px; border-radius: 10px; border: 1px solid #d7ae55; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; pointer-events: none; }
+  .route-taxi-arrive.on { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .route-taxi, .route-taxi-arrive { display: none !important; } }
