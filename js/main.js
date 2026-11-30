@@ -569,6 +569,7 @@
   var stop = route.querySelector(".route-taxi-stop");
   var marquage = route.querySelector(".route-taxi-marquage");
   var bientot = route.querySelector(".route-taxi-bientot");
+  var dejaArrive = false;
   var trace = route.querySelector(".route-taxi-trace");
   var phares = document.createElement("span");
   phares.className = "route-taxi-phares";
@@ -594,9 +595,21 @@
     // Panneau « BIENTÔT ARRIVÉ » peint sur la route, juste avant le STOP : il s'allume
     // quand le taxi approche, puis s'éteint une fois le taxi passé dessus.
     var hb = bientot.offsetHeight || 140;
-    var haut = cible - 14 - hb;
+    var haut = cible - 130 - hb;
     bientot.style.transform = "translateY(" + haut + "px)";
-    bientot.classList.toggle("on", y < haut + 6 && cible - y < 420);
+    bientot.classList.toggle("on", y < haut + 6 && cible - y < 520);
+    // Les tirets du milieu défilent avec la page : impression de vitesse.
+    route.style.setProperty("--decal", (window.scrollY * 0.6) + "px");
+    // Arrivée au STOP : appel de phares et reflet doré sur le bouton (une fois par arrivée).
+    var arrive = Math.abs(y - cible) < 2 && r.top > 60 && r.bottom < window.innerHeight;
+    if (arrive && !dejaArrive) {
+      dejaArrive = true;
+      route.classList.add("arrivee");
+      btn.classList.add("reflet-arrivee");
+      setTimeout(function () { route.classList.remove("arrivee"); btn.classList.remove("reflet-arrivee"); }, 1400);
+    } else if (!arrive && cible - y > 80) {
+      dejaArrive = false;
+    }
     trace.style.height = (y + 16) + "px";
     phares.style.transform = "translateY(" + (y + 30) + "px)";
   }
