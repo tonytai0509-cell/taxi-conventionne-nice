@@ -1338,3 +1338,23 @@ body.saisie-adresse .mobile-action-bar { display: none !important; }
 @media (max-width: 720px) { .reserve-caree iframe { height: 820px; } }
 .reserve-caree-secours { margin: 10px 0 0; text-align: center; font-size: 0.95rem; }
 .reserve-caree-secours a { font-weight: 700; text-decoration: underline; }
+
+/* Réservation Caree : carte aux couleurs du site + fenêtre qui glisse du bas */
+.carte-resa { background: linear-gradient(160deg, #0f2747, #081a33); border: 1px solid rgba(215,174,85,.5); border-radius: 18px; padding: 24px 20px; color: #fff; text-align: center; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.carte-resa-sur { margin: 0; font-size: .75rem; letter-spacing: .22em; color: #d7ae55; font-weight: 700; text-transform: uppercase; }
+.carte-resa-titre { font-family: 'Archivo Black', sans-serif; font-size: 1.5rem; line-height: 1.2; margin: 10px 0 16px; color: #fff; }
+.carte-resa-etapes { color: #fff; list-style: none; padding: 0; margin: 0 auto 20px; max-width: 320px; display: grid; gap: 10px; text-align: left; font-weight: 600; }
+.carte-resa-bouton { display: block; background: linear-gradient(135deg, #f5dc94, #d7ae55 55%, #b8893a); color: #0b1f3a !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 14px; padding: 17px; text-decoration: none; box-shadow: 0 12px 26px -12px rgba(215,174,85,.9); }
+.carte-resa-pied { margin: 12px 0 0; font-size: .88rem; color: #c8d2df; }
+.fenetre-resa { padding: 0; border: 0; width: 100%; max-width: 640px; height: 92vh; max-height: 92vh; margin: auto auto 0; border-radius: 22px 22px 0 0; overflow: hidden; background: #fff; }
+.fenetre-resa[open] { display: flex; flex-direction: column; }
+.fenetre-resa::backdrop { background: rgba(3,8,16,.6); }
+.fenetre-resa-entete { background: #0b1f3a; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 3px solid #d7ae55; }
+.fenetre-resa-marque { margin: 0; font-size: .7rem; letter-spacing: .2em; color: #d7ae55; font-weight: 700; text-transform: uppercase; }
+.fenetre-resa-titre { margin: 2px 0 0; font-weight: 700; font-size: 1.05rem; color: #fff; }
+.fenetre-resa-fermer { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 20px; cursor: pointer; }
+.fenetre-resa-cadre { flex: 1; width: 100%; border: 0; background: #eef1f5; }
+.fenetre-resa-pied { background: #0b1f3a; color: #c8d2df; text-align: center; padding: 12px; font-size: .9rem; }
+.fenetre-resa-pied a { color: #d7ae55; font-weight: 700; }
+@media (min-width: 700px) { .fenetre-resa { margin: auto; height: 86vh; border-radius: 22px; } }
+body.resa-ouverte { overflow: hidden; }

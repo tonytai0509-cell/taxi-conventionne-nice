@@ -538,3 +538,22 @@
     });
   }
 })();
+
+// Réservation Caree (accueil) : la carte et le bouton « Réserver » ouvrent le formulaire Caree
+// dans une fenêtre aux couleurs du site. Sans <dialog> (vieux navigateurs), le lien ouvre Caree.
+(function () {
+  var fenetre = document.getElementById("fenetreResa");
+  if (!fenetre || typeof fenetre.showModal !== "function") return;
+  var cadre = fenetre.querySelector("iframe");
+  var URL_CAREE = "https://caree.fr/r/ZZ9Q4U?embed=1";
+  function ouvrir(e) {
+    e.preventDefault();
+    if (!cadre.getAttribute("src")) cadre.setAttribute("src", URL_CAREE);
+    fenetre.showModal();
+    document.body.classList.add("resa-ouverte");
+  }
+  document.querySelectorAll("[data-ouvrir-resa]").forEach(function (a) { a.addEventListener("click", ouvrir); });
+  fenetre.addEventListener("close", function () { document.body.classList.remove("resa-ouverte"); });
+  fenetre.querySelector("[data-fermer-resa]").addEventListener("click", function () { fenetre.close(); });
+  fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
+})();
