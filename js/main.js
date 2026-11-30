@@ -568,6 +568,10 @@
   var taxi = route.querySelector(".route-taxi-voiture");
   var stop = route.querySelector(".route-taxi-stop");
   var marquage = route.querySelector(".route-taxi-marquage");
+  var trace = route.querySelector(".route-taxi-trace");
+  var phares = document.createElement("span");
+  phares.className = "route-taxi-phares";
+  route.appendChild(phares);
   var enAttente = false;
   function placer() {
     enAttente = false;
@@ -581,7 +585,9 @@
     var y = 70 + avance * (window.innerHeight * 0.45 - 43);
     if (avance >= 1 || cible < y) y = cible;
     y = Math.max(70, Math.min(window.innerHeight - 40, y));
-    taxi.style.transform = "translateY(" + y + "px)";
+    taxi.style.transform = "translateY(" + y + "px) rotate(180deg)";
+    trace.style.height = (y + 16) + "px";
+    phares.style.transform = "translateY(" + (y + 30) + "px)";
   }
   function demander() { if (!enAttente) { enAttente = true; window.requestAnimationFrame(placer); } }
   window.addEventListener("scroll", demander, { passive: true });
