@@ -1331,3 +1331,8 @@ body.saisie-adresse .mobile-action-bar { display: none !important; }
   .ads-hero-boutons .btn { padding: 14px 12px; font-size: 0.95rem; gap: 6px; }
   .ads-hero-boutons .btn-primary svg { display: none; }
 }
+
+/* Formulaire de réservation Caree intégré (remplace le formulaire du site) */
+.reserve-caree { width: 100%; }
+.reserve-caree iframe { display: block; width: 100%; height: 760px; border: 0; border-radius: 16px; background: #fff; }
+@media (max-width: 720px) { .reserve-caree iframe { height: 820px; } }
