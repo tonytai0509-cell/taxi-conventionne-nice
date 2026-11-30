@@ -1353,7 +1353,10 @@ body.saisie-adresse .mobile-action-bar { display: none !important; }
 .fenetre-resa-marque { margin: 0; font-size: .7rem; letter-spacing: .2em; color: #d7ae55; font-weight: 700; text-transform: uppercase; }
 .fenetre-resa-titre { margin: 2px 0 0; font-weight: 700; font-size: 1.05rem; color: #fff; }
 .fenetre-resa-fermer { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 20px; cursor: pointer; }
-.fenetre-resa-cadre { flex: 1; width: 100%; border: 0; background: #eef1f5; }
+.fenetre-resa-zone { flex: 1; position: relative; overflow: hidden; background: #eef1f5; }
+/* L'en-tête de la page Caree (nom de société, téléphone) est caché sous le bandeau du site :
+   le cadre est remonté de --masque-caree pixels. À ajuster si Caree change sa mise en page. */
+.fenetre-resa-cadre { --masque-caree: 118px; position: absolute; left: 0; top: calc(-1 * var(--masque-caree)); width: 100%; height: calc(100% + var(--masque-caree)); border: 0; background: #eef1f5; }
 .fenetre-resa-pied { background: #0b1f3a; color: #c8d2df; text-align: center; padding: 12px; font-size: .9rem; }
 .fenetre-resa-pied a { color: #d7ae55; font-weight: 700; }
 @media (min-width: 700px) { .fenetre-resa { margin: auto; height: 86vh; border-radius: 22px; } }
