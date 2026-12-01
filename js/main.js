@@ -581,12 +581,16 @@
     // La route n'apparaît qu'une fois le premier écran dépassé (le haut de page reste propre).
     var seuil = hero ? hero.offsetTop + hero.offsetHeight * 0.6 : window.innerHeight * 0.6;
     route.classList.toggle("visible", window.scrollY > seuil);
+    // Le STOP est au milieu de la carte de réservation : quand le taxi s'y arrête,
+    // la carte entière (photo, titre, étapes, bouton) est visible à l'écran.
+    var carte = btn.closest(".carte-resa") || btn;
+    var rc = carte.getBoundingClientRect();
     var r = btn.getBoundingClientRect();
-    var centre = r.top + r.height / 2;
+    var centre = rc.top + rc.height * 0.5;
     stop.style.transform = "translateY(" + (centre - 10) + "px)";
     marquage.style.transform = "translateY(" + (centre + 14) + "px)";
     var cible = centre - 10 - 33;            // le taxi s'arrête juste avant le panneau
-    var finDefilement = Math.max(1, r.top + window.scrollY - window.innerHeight * 0.5);
+    var finDefilement = Math.max(1, rc.top + rc.height * 0.5 + window.scrollY - window.innerHeight * 0.52);
     var avance = Math.min(1, window.scrollY / finDefilement);
     var y = 70 + avance * (window.innerHeight * 0.45 - 43);
     if (avance >= 1 || cible < y) y = cible;
