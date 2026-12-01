@@ -1386,8 +1386,7 @@ body.resa-ouverte { overflow: hidden; }
     background: linear-gradient(90deg, #050d18 0%, #12294a 50%, #050d18 100%);
     border-left: 1px solid rgba(245,220,148,.85); border-right: 1px solid rgba(245,220,148,.85);
     box-shadow: 0 0 10px rgba(215,174,85,.25), inset 0 0 6px rgba(0,0,0,.6); }
-  .route-taxi::after { content: ""; position: absolute; top: 0; bottom: 0; left: 9.5px; width: 1px; opacity: .55;
-    background: repeating-linear-gradient(#f5dc94 0 6px, transparent 6px 16px); background-position: 0 var(--decal, 0); }
+  .route-taxi::after { content: none; }
   .route-taxi-trace { position: absolute; left: 5px; right: 5px; top: 0; height: 0; border-radius: 6px; z-index: 0;
     background: linear-gradient(180deg, rgba(215,174,85,0) 0%, rgba(215,174,85,.15) 40%, rgba(245,220,148,.55) 100%);
     box-shadow: 0 0 12px rgba(215,174,85,.35); }
