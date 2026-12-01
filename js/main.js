@@ -558,6 +558,18 @@
   fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
 })();
 
+// Position de défilement qui centre la carte de réservation entre l'en-tête et la barre
+// du bas, mesurés en direct (leur hauteur varie selon le téléphone).
+window.__cibleCarteResa = function (carte) {
+  var r = carte.getBoundingClientRect();
+  var entete = document.getElementById("header");
+  var barre = document.querySelector(".mobile-action-bar");
+  var haut = entete ? Math.max(0, entete.getBoundingClientRect().bottom) : 84;
+  var bas = barre && barre.offsetHeight ? window.innerHeight - barre.getBoundingClientRect().top : 0;
+  var zone = window.innerHeight - haut - bas;
+  return window.scrollY + r.top - haut - (zone - r.height) / 2;
+};
+
 // Petit taxi : il descend la route du bord droit au rythme du défilement et s'arrête
 // au panneau STOP, posé sur la route à hauteur du bouton « Réserver maintenant »
 // (le marquage « RÉSERVATION » est peint sur la route juste après le panneau).
@@ -590,9 +602,8 @@
     stop.style.transform = "translateY(" + (centre - 10) + "px)";
     marquage.style.transform = "translateY(" + (centre + 14) + "px)";
     var cible = centre - 10 - 33;            // le taxi s'arrête juste avant le panneau
-    // Même position d'arrivée que le calage de la page sur la carte (en-tête 84 px, barre du bas 96 px).
-    var zone = window.innerHeight - 84 - 96;
-    var finDefilement = Math.max(1, window.scrollY + (rc.height <= zone ? rc.top - 84 - (zone - rc.height) / 2 : rc.top - 84) - 2);
+    // Même position d'arrivée que le calage de la page sur la carte (centrée entre en-tête et barre du bas).
+    var finDefilement = Math.max(1, window.__cibleCarteResa(carte) - 2);
     var avance = Math.min(1, window.scrollY / finDefilement);
     var y = 70 + avance * (window.innerHeight * 0.45 - 43);
     if (avance >= 1 || cible < y) y = cible;
@@ -635,13 +646,7 @@
   if (!window.matchMedia("(max-width: 720px)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var minuteur = null, cale = false, enCours = false;
-  function cible() {
-    var r = carte.getBoundingClientRect();
-    var haut = 84, bas = 96;
-    var zone = window.innerHeight - haut - bas;
-    var decalage = r.height <= zone ? r.top - haut - (zone - r.height) / 2 : r.top - haut;
-    return window.scrollY + decalage;
-  }
+  function cible() { return window.__cibleCarteResa(carte); }
   function verifier() {
     if (enCours) { enCours = false; return; }
     var t = cible(), ecart = t - window.scrollY;
