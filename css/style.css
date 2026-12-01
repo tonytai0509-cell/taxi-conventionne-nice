@@ -1418,10 +1418,3 @@ body.resa-ouverte { overflow: hidden; }
 /* Lumineux du taxi : rouge pendant qu'il roule (occupé), vert à l'arrêt au STOP (libre) */
 .route-taxi-lumineux { fill: #ff3b30; filter: drop-shadow(0 0 2px #ff3b30); transition: fill .35s, filter .35s; }
 .route-taxi.a-l-arret .route-taxi-lumineux { fill: #34c759; filter: drop-shadow(0 0 3px #34c759); }
-
-/* Petit « blocage » sur téléphone : en défilant, la page se cale doucement sur la carte
-   de réservation (centrée entre l'en-tête et la barre du bas) quand on passe à proximité. */
-@media (max-width: 720px) {
-  html { scroll-snap-type: y proximity; scroll-padding-top: 84px; scroll-padding-bottom: 96px; }
-  .carte-resa { scroll-snap-align: center; scroll-snap-stop: normal; }
-}

@@ -590,7 +590,9 @@
     stop.style.transform = "translateY(" + (centre - 10) + "px)";
     marquage.style.transform = "translateY(" + (centre + 14) + "px)";
     var cible = centre - 10 - 33;            // le taxi s'arrête juste avant le panneau
-    var finDefilement = Math.max(1, rc.top + rc.height * 0.5 + window.scrollY - window.innerHeight * 0.52);
+    // Même position d'arrivée que le calage de la page sur la carte (en-tête 84 px, barre du bas 96 px).
+    var zone = window.innerHeight - 84 - 96;
+    var finDefilement = Math.max(1, window.scrollY + (rc.height <= zone ? rc.top - 84 - (zone - rc.height) / 2 : rc.top - 84) - 2);
     var avance = Math.min(1, window.scrollY / finDefilement);
     var y = 70 + avance * (window.innerHeight * 0.45 - 43);
     if (avance >= 1 || cible < y) y = cible;
@@ -622,4 +624,35 @@
   window.addEventListener("scroll", demander, { passive: true });
   window.addEventListener("resize", demander);
   placer();
+})();
+
+// Petit « blocage » sur téléphone : quand on arrête de faire défiler près de la carte
+// de réservation, la page se cale doucement dessus (centrée entre l'en-tête et la barre
+// du bas). Une seule fois par passage, pour ne jamais empêcher de continuer à descendre.
+(function () {
+  var carte = document.querySelector(".carte-resa");
+  if (!carte || !window.matchMedia) return;
+  if (!window.matchMedia("(max-width: 720px)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var minuteur = null, cale = false, enCours = false;
+  function cible() {
+    var r = carte.getBoundingClientRect();
+    var haut = 84, bas = 96;
+    var zone = window.innerHeight - haut - bas;
+    var decalage = r.height <= zone ? r.top - haut - (zone - r.height) / 2 : r.top - haut;
+    return window.scrollY + decalage;
+  }
+  function verifier() {
+    if (enCours) { enCours = false; return; }
+    var t = cible(), ecart = t - window.scrollY;
+    if (Math.abs(ecart) > window.innerHeight * 0.6) { cale = false; return; }
+    if (!cale && Math.abs(ecart) > 6 && Math.abs(ecart) < window.innerHeight * 0.4) {
+      cale = true; enCours = true;
+      window.scrollTo({ top: t, behavior: "smooth" });
+    }
+  }
+  window.addEventListener("scroll", function () {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(verifier, 160);
+  }, { passive: true });
 })();
