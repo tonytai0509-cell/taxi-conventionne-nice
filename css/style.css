@@ -1463,3 +1463,9 @@ body.resa-ouverte { overflow: hidden; }
 @media (max-width: 699px) { .hero-photo img.hero-photo-logo { animation: logoSignature 1s ease-out 6s both; } }
 @keyframes logoSignature { from { opacity: 0; transform: translateY(6px); } to { opacity: .95; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-photo img.hero-photo-logo { animation: none; } }
+
+/* En-tête allégé : plus de « SERVICE CONVENTIONNÉ » sous le nom */
+.site-header .logo-tagline { display: none; }
+@media (max-width: 900px) {
+  .site-header .header-inner { min-height: 74px; padding-top: 12px; padding-bottom: 12px; align-items: center; }
+}
