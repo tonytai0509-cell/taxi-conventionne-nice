@@ -1704,3 +1704,5 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   transform: translate(-50%, -50%); background: url("../icons/logo-easytaxi-complet-or.png") center / contain no-repeat;
   opacity: .08; pointer-events: none;
 }
+/* Liens légaux du pied de page : les uns sous les autres */
+.site-footer .footer-legal-nav { display: flex; flex-direction: column; align-items: center; gap: 14px; }
