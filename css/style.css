@@ -1408,3 +1408,17 @@ body.resa-ouverte { overflow: hidden; }
   .site-header .logo-name { font-size: 18px; }
   .site-header .logo-tagline { letter-spacing: .3em; font-size: 8.5px; }
 }
+
+/* ===== Photo d'en-tête « coucher de soleil » : sur téléphone, la vue glisse lentement
+   de la baie des Anges au taxi (une seule fois), puis reste cadrée sur le taxi ===== */
+.hero-photo img { object-position: 64% 62%; }
+@media (max-width: 699px) {
+  .hero-photo img { object-position: 66% 60%; animation: panBaieTaxi 7s cubic-bezier(.45,.05,.25,1) .3s both; }
+  @keyframes panBaieTaxi { from { object-position: 8% 60%; transform: scale(1.06); } to { object-position: 66% 60%; transform: scale(1); } }
+}
+@media (min-width: 700px) {
+  .hero-photo { height: 58vh; }
+  .hero-photo img { object-position: 60% 66%; animation: zoomSoir 9s ease-out both; }
+  @keyframes zoomSoir { from { transform: scale(1.06); } to { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .hero-photo img { animation: none !important; } }
