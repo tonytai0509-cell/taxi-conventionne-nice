@@ -1726,3 +1726,23 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   #zone .zone-group { margin: 0; padding: 22px 26px; background: #fff; border: 1px solid #ece4d0; border-radius: 18px; box-shadow: 0 10px 24px -20px rgba(7,26,51,.5); }
   #zone .zone-chips { line-height: 2.1; }
 }
+
+/* ===== Réservation sur ordinateur : texte et étapes à gauche, téléphone à droite ===== */
+.tel-resa-etapes { display: none; }
+@media (min-width: 900px) {
+  .resa-tel-section .container { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 72px; align-items: center; text-align: left; max-width: 1040px;
+    grid-template-areas: "eyebrow tel" "titre tel" "etapes tel" "cta tel" "pied tel" "monaco tel"; }
+  .resa-tel-section .section-eyebrow { grid-area: eyebrow; align-self: end; }
+  .resa-tel-section h2 { grid-area: titre; margin-left: 0; margin-right: 0; }
+  .resa-tel-section .tel-scene { grid-area: tel; margin: 0 auto; }
+  .resa-tel-section .tel-resa-cta { grid-area: cta; justify-self: start; margin: 22px 0 0; }
+  .resa-tel-section .tel-resa-pied { grid-area: pied; }
+  .resa-tel-section .tel-resa-monaco { grid-area: monaco; align-self: start; }
+  .tel-resa-etapes { grid-area: etapes; display: grid; gap: 12px; list-style: none; margin: 18px 0 0; padding: 0; }
+  .tel-resa-etapes li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid #ece4d0; border-radius: 16px;
+    box-shadow: 0 10px 22px -20px rgba(7,26,51,.5); }
+  .tel-resa-etapes b { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+    background: #071a33; color: #f5dc94; font: 400 1rem 'Archivo Black', sans-serif; }
+  .tel-resa-etapes strong { display: block; color: #071a33; font-size: 1rem; }
+  .tel-resa-etapes span { color: #5b6676; font-size: .9rem; }
+}
