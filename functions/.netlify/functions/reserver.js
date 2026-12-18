@@ -399,7 +399,7 @@ const REGEX_TELEPHONE = /^[0-9+()\s.-]{4,30}$/;
 // l'endpoint en boucle et noyer l'agenda d'evenements fictifs tout en
 // consommant le quota d'envoi Resend. Le compteur vit dans la memoire de
 // l'isolate Workers : il coupe les rafales venant d'une meme IP, mais ne
-// couvre pas l'ensemble du reseau Cloudflare — d'ou la regle WAF
+// couvre pas l'ensemble du reseau Cloudflare - d'ou la regle WAF
 // recommandee en complement cote tableau de bord.
 const FENETRE_MS = 60 * 1000;
 const MAX_PAR_FENETRE = 5;

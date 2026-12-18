@@ -1,4 +1,4 @@
-# Centrale de taxis conventionnés CPAM à Nice — site vitrine
+# Centrale de taxis conventionnés CPAM à Nice - site vitrine
 
 Site vitrine statique (HTML/CSS/JS, aucune dépendance externe à part les polices
 Google Fonts et une carte OpenStreetMap intégrée) pour une activité de taxi
@@ -28,17 +28,17 @@ robots.txt / sitemap.xml  → indexation par les moteurs de recherche
   remplacer `+33624836448` (liens `tel:`) et `33624836448` (liens `wa.me`)
   dans tous les fichiers `.html` et dans `js/main.js`.
 - **Nom de domaine** : `taxi-conventionne06.fr` (déjà réservé et branché sur
-  Netlify — voir ci-dessous).
+  Netlify - voir ci-dessous).
 - **Mentions légales / RGPD** : `mentions-legales.html` et
   `donnees-personnelles.html` contiennent des champs `[à compléter]`
   (SIRET, adresse, numéro de licence de taxi, e-mail) à remplir une fois
   l'entreprise immatriculée.
 - **Horaires réelles** : le site affiche « disponible 7j/7 » sans horaire
   précis (aucune amplitude 24h/24 n'est déclarée dans les données
-  structurées) — à ajuster si les horaires réelles diffèrent.
+  structurées) - à ajuster si les horaires réelles diffèrent.
 - **Avis clients / photos** : la section confiance n'affiche que des faits
   vérifiables. De vrais avis Google ou de vraies photos de véhicules
-  peuvent y être ajoutés une fois disponibles — ne jamais en inventer.
+  peuvent y être ajoutés une fois disponibles - ne jamais en inventer.
 
 ## Réservation en ligne
 
@@ -55,7 +55,7 @@ Cette fonction n'a aucune dépendance npm (JWT du compte de service Google
 signé à la main avec le module `crypto` de Node, appels HTTP via `fetch`).
 
 **Variables d'environnement à définir dans Netlify** (Site configuration →
-Environment variables) — copier les mêmes valeurs que sur Railway pour
+Environment variables) - copier les mêmes valeurs que sur Railway pour
 `sms-reservation` :
 
 ```

@@ -1,4 +1,4 @@
-# Google Ads — annonces pour les trajets en série (dialyse, chimiothérapie, radiothérapie)
+# Google Ads - annonces pour les trajets en série (dialyse, chimiothérapie, radiothérapie)
 
 Les pages d'arrivée existent déjà sur le site, il n'y a rien à recréer :
 
@@ -14,7 +14,7 @@ Une annonce = un groupe d'annonces = une page. Annonce « Réponse de recherche 
 
 ---
 
-## Groupe 1 — Dialyse
+## Groupe 1 - Dialyse
 
 **Mots-clés (expression / exacte)**
 `[taxi dialyse nice]` · `"taxi conventionné dialyse nice"` · `"transport dialyse nice"` · `"taxi hémodialyse nice"` · `"taxi centre de dialyse nice"` · `"transport sanitaire dialyse nice"`
@@ -43,7 +43,7 @@ D4 | Nice et alentours, 7j/7, jours fériés compris. Un appel suffit pour tout 
 
 ---
 
-## Groupe 2 — Chimiothérapie
+## Groupe 2 - Chimiothérapie
 
 **Mots-clés (expression / exacte)**
 `[taxi chimiothérapie nice]` · `"taxi conventionné chimiothérapie nice"` · `"transport chimiothérapie nice"` · `"taxi hôpital de jour nice"` · `"taxi chimio nice"` · `"transport cure chimiothérapie nice"`
@@ -72,7 +72,7 @@ D4 | Nice, Saint-Laurent-du-Var, Cagnes-sur-Mer. 7j/7. Appelez-nous pour planifi
 
 ---
 
-## Groupe 3 — Radiothérapie
+## Groupe 3 - Radiothérapie
 
 **Mots-clés (expression / exacte)**
 `[taxi radiothérapie nice]` · `"taxi conventionné radiothérapie nice"` · `"transport radiothérapie nice"` · `"taxi séances radiothérapie nice"` · `"taxi centre anticancéreux nice"` · `"transport sanitaire radiothérapie nice"`

@@ -57,7 +57,7 @@
 
   function titreMois(m) { return MOIS[Number(m.slice(5, 7)) - 1] + " " + m.slice(0, 4); }
   function heure(h) { return h ? h.replace(":", "h") : ""; }
-  function euros(n) { return n == null ? "—" : n.toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " €"; }
+  function euros(n) { return n == null ? "-" : n.toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " €"; }
 
   function message(texte) {
     var m = $("pMessage");
@@ -617,7 +617,7 @@
     }
     r.appendChild(iconeDocument());
     r.appendChild(el("span", "p-facture-mois", titre + (factureId ? "" : " · PDF à venir")));
-    r.appendChild(el("b", "p-facture-montant", montant == null ? "—" : euros(montant)));
+    r.appendChild(el("b", "p-facture-montant", montant == null ? "-" : euros(montant)));
     r.appendChild(pastille(paye));
     return r;
   }
@@ -654,7 +654,7 @@
           }
           ligne.appendChild(iconeDocument());
           ligne.appendChild(el("span", "p-facture-mois", t.charAt(0).toUpperCase() + t.slice(1)));
-          ligne.appendChild(el("b", "p-facture-montant", f.montant == null ? "—" : euros(f.montant)));
+          ligne.appendChild(el("b", "p-facture-montant", f.montant == null ? "-" : euros(f.montant)));
           ligne.appendChild(pastille(f.paye));
           bloc.appendChild(ligne);
         });
@@ -679,7 +679,7 @@
       var grille = el("div", "p-chiffres");
       grille.appendChild(chiffre(String(b.total), "courses Google Ads"));
       grille.appendChild(chiffre(euros(b.depense), "budget dépensé"));
-      grille.appendChild(chiffre(b.coutParCourse == null ? "—" : euros(b.coutParCourse), "coût par course"));
+      grille.appendChild(chiffre(b.coutParCourse == null ? "-" : euros(b.coutParCourse), "coût par course"));
       grille.appendChild(chiffre(String(b.pasDansCaree), "pas encore dans Caree"));
       zone.appendChild(grille);
       if (b.parTelephone) zone.appendChild(el("p", "p-petit p-marge", "Dont " + b.parTelephone + " reçue(s) par téléphone."));
@@ -895,7 +895,7 @@
         var tete = el("button", "p-fact-tete");
         tete.type = "button";
         tete.appendChild(el("b", null, p.nom));
-        tete.appendChild(el("span", "p-fact-montant", p.budget == null ? "—" : euros(p.budget)));
+        tete.appendChild(el("span", "p-fact-montant", p.budget == null ? "-" : euros(p.budget)));
         tete.appendChild(el("span", "p-statut " + (p.budget == null ? "vide" : p.paye ? "paye" : "du"), p.budget == null ? "Pas de montant" : p.paye ? "Payé" : "À régler"));
         tete.appendChild(icone("suivant"));
         tete.setAttribute("aria-expanded", ouvertes[cle] ? "true" : "false");
