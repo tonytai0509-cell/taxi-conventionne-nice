@@ -1524,8 +1524,7 @@ body.resa-ouverte { overflow: hidden; }
   background: linear-gradient(135deg, #5b5f66 0%, #d9dbde 18%, #8e9298 32%, #3a3d42 50%, #b9bcc1 70%, #6a6e74 85%, #2c2f33 100%);
   box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), inset 0 0 0 3px #1b1d20, 0 2px 0 #9a9ea4,
     0 40px 60px -30px rgba(7,26,51,.85), 0 18px 30px -18px rgba(0,0,0,.6);
-  transform: rotateY(-14deg) rotateX(6deg) rotateZ(2deg); transform-style: preserve-3d;
-  animation: telFlotte 6s ease-in-out infinite; -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
 }
 @keyframes telFlotte {
   0%, 100% { transform: rotateY(-14deg) rotateX(6deg) rotateZ(2deg) translateY(0); }
@@ -1552,7 +1551,7 @@ body.resa-ouverte { overflow: hidden; }
 .tel-accueil { position: absolute; z-index: 5; bottom: 8px; left: 50%; width: 100px; height: 4px; margin-left: -50px; border-radius: 3px; background: rgba(255,255,255,.75); }
 .tel-reflet { position: absolute; z-index: 6; inset: 0; pointer-events: none; border-radius: 40px;
   background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 28%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 75%, rgba(255,255,255,.07) 100%); }
-.tel-ombre { display: block; width: 200px; height: 26px; margin: 10px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,26,51,.35), transparent); animation: telOmbre 6s ease-in-out infinite; }
+.tel-ombre { display: block; width: 200px; height: 22px; margin: 8px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,26,51,.3), transparent); }
 @keyframes telOmbre { 50% { transform: scale(.86); opacity: .7; } }
 .tel-resa-cta { display: inline-block; margin: 18px auto 0; padding: 15px 34px; border-radius: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
   color: #071a33 !important; background: linear-gradient(135deg, #f5dc94, #d7ae55 55%, #b8893a); box-shadow: 0 12px 26px -12px rgba(215,174,85,.9); }
@@ -1567,7 +1566,7 @@ body.resa-ouverte { overflow: hidden; }
 .tel-wifi { background: radial-gradient(circle at 50% 100%, #fff 2px, transparent 2.5px, transparent 4px, #fff 4.5px, #fff 6px, transparent 6.5px, transparent 8px, #fff 8.5px, #fff 10px, transparent 10.5px); }
 
 /* Écran verrouillé */
-.tel-verrou { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 46px 14px 30px; border: 0; margin: 0; cursor: pointer;
+.tel-verrou { position: absolute; inset: 0; z-index: 3; touch-action: none; display: flex; flex-direction: column; align-items: center; padding: 46px 14px 30px; border: 0; margin: 0; cursor: pointer;
   font: inherit; color: #fff; text-align: center; -webkit-tap-highlight-color: transparent;
   background: linear-gradient(180deg, rgba(4,12,26,.15), rgba(4,12,26,.05) 40%, rgba(4,12,26,.55)), url("../icons/hero-taxi-soir.jpg") 64% 50% / cover;
   transition: transform .55s cubic-bezier(.6,0,.2,1), opacity .55s; }

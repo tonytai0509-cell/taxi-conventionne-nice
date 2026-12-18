@@ -654,15 +654,18 @@ window.__cibleCarteResa = function (carte) {
   var tel = document.getElementById("telResa");
   if (!tel) return;
   var verrou = tel.querySelector(".tel-verrou");
-  var glisser = tel.querySelector(".tel-glisser");
   function ouvrir() { tel.classList.add("ouvert"); }
   verrou.addEventListener("click", ouvrir);
-  // Glisser vers le haut sur la zone du bas (ailleurs, le doigt fait défiler la page)
-  var y0 = null;
-  glisser.addEventListener("pointerdown", function (e) { y0 = e.clientY; try { glisser.setPointerCapture(e.pointerId); } catch (err) {} });
-  glisser.addEventListener("pointermove", function (e) {
+  // Glisser vers le haut n'importe où sur l'écran verrouillé : il suit le doigt
+  var y0 = null, bouge = false;
+  verrou.addEventListener("pointerdown", function (e) {
+    y0 = e.clientY; bouge = false;
+    try { verrou.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  verrou.addEventListener("pointermove", function (e) {
     if (y0 === null) return;
     var dy = Math.min(0, e.clientY - y0);
+    if (dy < -4) bouge = true;
     verrou.style.transition = "none";
     verrou.style.transform = "translateY(" + dy + "px)";
   });
@@ -670,10 +673,10 @@ window.__cibleCarteResa = function (carte) {
     if (y0 === null) return;
     var dy = e.clientY - y0; y0 = null;
     verrou.style.transition = ""; verrou.style.transform = "";
-    if (dy < -40) ouvrir();
+    if (dy < -30 || !bouge) ouvrir();
   }
-  glisser.addEventListener("pointerup", fin);
-  glisser.addEventListener("pointercancel", fin);
+  verrou.addEventListener("pointerup", fin);
+  verrou.addEventListener("pointercancel", function () { y0 = null; verrou.style.transition = ""; verrou.style.transform = ""; });
   // L'heure de l'écran verrouillé est l'heure réelle du visiteur
   var heures = tel.querySelectorAll(".tel-grande-heure, .tel-heure-barre");
   var date = tel.querySelector(".tel-date");
