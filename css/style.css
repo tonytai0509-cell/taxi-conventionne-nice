@@ -1630,3 +1630,5 @@ body.resa-ouverte { overflow: hidden; }
 /* Quand le téléphone de réservation est à l'écran, la barre du bas descend pour le laisser entier */
 .mobile-action-bar { transition: transform .35s ease; }
 body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
+/* Logo EasyTaxi sur l'icône de l'appli « Réserver » */
+.tel-app-resa-icone img { width: 72px; height: auto; display: block; }
