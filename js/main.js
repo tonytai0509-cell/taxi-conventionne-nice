@@ -656,6 +656,25 @@ window.__cibleCarteResa = function (carte) {
   var champs = tel.querySelectorAll(".tel-resa-saisie");
   var bouton = tel.querySelector(".tel-resa-bouton");
   var ok = tel.querySelector(".tel-resa-ok");
+  var trajet = tel.querySelector(".tel-trajet");
+  var voiture = tel.querySelector(".tel-voiture");
+  var L = trajet ? trajet.getTotalLength() : 0;
+  if (trajet) { trajet.style.strokeDasharray = L; }
+  // Le petit taxi roule sur le plan du point de départ jusqu'à l'hôpital.
+  function rouler(ms) {
+    if (!trajet) return attendre(0);
+    var t0 = performance.now();
+    return new Promise(function (r) {
+      (function pas(now) {
+        var k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        var p = trajet.getPointAtLength(L * e), q = trajet.getPointAtLength(Math.min(L, L * e + 1));
+        var a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        voiture.setAttribute("transform", "translate(" + p.x + " " + p.y + ") rotate(" + a + ")");
+        trajet.style.strokeDashoffset = String(L * (1 - e));
+        if (k < 1) requestAnimationFrame(pas); else r();
+      })(t0);
+    });
+  }
   var visible = false, enCours = false;
   function attendre(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function taper(el) {
@@ -673,13 +692,15 @@ window.__cibleCarteResa = function (carte) {
     enCours = true;
     ok.classList.remove("on");
     champs.forEach(function (c) { c.textContent = ""; });
+    if (trajet) { trajet.style.strokeDashoffset = String(L); var p0 = trajet.getPointAtLength(0); voiture.setAttribute("transform", "translate(" + p0.x + " " + p0.y + ")"); }
     attendre(500)
       .then(function () { return taper(champs[0]); })
       .then(function () { return attendre(300); })
       .then(function () { return taper(champs[1]); })
       .then(function () { return attendre(600); })
       .then(function () { bouton.classList.add("appui"); return attendre(180); })
-      .then(function () { bouton.classList.remove("appui"); ok.classList.add("on"); return attendre(2600); })
+      .then(function () { bouton.classList.remove("appui"); ok.classList.add("on"); return rouler(2600); })
+      .then(function () { return attendre(1400); })
       .then(tour);
   }
   new IntersectionObserver(function (e) {
