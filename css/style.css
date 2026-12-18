@@ -1509,3 +1509,6 @@ body.resa-ouverte { overflow: hidden; }
 #zone .zone-chips-medical li a::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
   background: #1d4f91; margin-right: 10px; vertical-align: middle; }
 #zone .zone-footnote { font-size: .82rem; color: #7a8696; font-style: italic; }
+/* Plus de carte : la zone desservie tient sur une seule colonne */
+#zone .zone-inner { grid-template-columns: minmax(0, 1fr); }
+#zone .zone-text { max-width: 820px; }
