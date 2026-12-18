@@ -1627,3 +1627,6 @@ body.resa-ouverte { overflow: hidden; }
 /* Indice « touchez » : un rond qui pulse (au lieu de la flèche) */
 .tel-glisser i { width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; transform: none; animation: telToucher 1.6s ease-out infinite; }
 @keyframes telToucher { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } }
+/* Quand le téléphone de réservation est à l'écran, la barre du bas descend pour le laisser entier */
+.mobile-action-bar { transition: transform .35s ease; }
+body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }

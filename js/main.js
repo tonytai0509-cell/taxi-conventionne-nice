@@ -565,7 +565,7 @@ window.__cibleCarteResa = function (carte) {
   var entete = document.getElementById("header");
   var barre = document.querySelector(".mobile-action-bar");
   var haut = entete ? Math.max(0, entete.getBoundingClientRect().bottom) : 84;
-  var bas = barre && barre.offsetHeight ? window.innerHeight - barre.getBoundingClientRect().top : 0;
+  var bas = barre && barre.offsetHeight && !document.body.classList.contains("tel-en-vue") ? Math.max(0, window.innerHeight - barre.getBoundingClientRect().top) : 0;
   var zone = window.innerHeight - haut - bas;
   return window.scrollY + r.top - haut - (zone - r.height) / 2;
 };
@@ -670,5 +670,9 @@ window.__cibleCarteResa = function (carte) {
   majHeure(); setInterval(majHeure, 30000);
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (e) { if (!e[0].isIntersecting) tel.classList.remove("ouvert"); }, { threshold: 0 }).observe(tel);
+    // La barre du bas (Appeler / Réserver) descend tant que le téléphone occupe l'écran.
+    new IntersectionObserver(function (e) {
+      document.body.classList.toggle("tel-en-vue", e[0].intersectionRatio >= 0.55);
+    }, { threshold: [0, 0.55, 0.8, 1] }).observe(tel);
   }
 })();
