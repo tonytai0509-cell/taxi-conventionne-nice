@@ -1706,3 +1706,23 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 }
 /* Liens légaux du pied de page : les uns sous les autres */
 .site-footer .footer-legal-nav { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+/* ===== Pied de page : titre et sous-titre l'un sous l'autre, plus aéré sur ordinateur ===== */
+.site-footer .footer-brand-line { flex-direction: column; align-items: center; gap: 6px; }
+@media (min-width: 900px) {
+  .site-footer { padding: 64px 0 28px; }
+  .site-footer .footer-brand { font-size: 1.5rem; }
+  .site-footer .footer-sub { font-size: .9rem; letter-spacing: .04em; }
+  .site-footer .footer-inner { gap: 22px; padding-bottom: 36px; }
+  .site-footer .footer-legal { padding-top: 28px; }
+  .site-footer::before { width: 540px; top: 50%; opacity: .07; }
+}
+
+/* ===== Zone desservie sur ordinateur : villes et hôpitaux côte à côte ===== */
+@media (min-width: 900px) {
+  #zone .zone-text { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: stretch; }
+  #zone .zone-text > .section-eyebrow, #zone .zone-text > h2, #zone .zone-text > p { grid-column: 1 / -1; }
+  #zone .zone-text > p { max-width: 760px; margin-bottom: 26px; }
+  #zone .zone-group { margin: 0; padding: 22px 26px; background: #fff; border: 1px solid #ece4d0; border-radius: 18px; box-shadow: 0 10px 24px -20px rgba(7,26,51,.5); }
+  #zone .zone-chips { line-height: 2.1; }
+}
