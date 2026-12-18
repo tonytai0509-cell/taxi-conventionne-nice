@@ -34,7 +34,7 @@ L'import ne gère pas ces réglages de façon fiable. Faites-les dans Google Ads
 2. **Réseaux** : décocher *Partenaires du Réseau de Recherche* et *Réseau Display*.
 3. **Objectif de conversion** : *Demande envoyée*, plus *Clic Appeler* une fois créée.
 4. **Composants** (au niveau du compte, valables pour les 4 campagnes) :
-   - Appel : 06 24 83 64 48, aux horaires où la centrale répond.
+   - Appel : 04 48 47 24 84, aux horaires où la centrale répond.
    - Accroches : Taxi conventionné CPAM · Aller-retour possible · Rappel de la centrale · Réservation en ligne · Disponible 7j/7 · Selon prescription
    - Liens annexes (vers la page de chaque campagne) :
      - **Demander un transport**, « Formulaire en ligne » / « La centrale vous rappelle », ancre `#reserver`

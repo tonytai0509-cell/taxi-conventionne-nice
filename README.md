@@ -24,8 +24,8 @@ robots.txt / sitemap.xml  → indexation par les moteurs de recherche
 
 ## À personnaliser avant mise en ligne
 
-- **Téléphone / WhatsApp** : actuellement `06 24 83 64 48`. Pour changer,
-  remplacer `+33624836448` (liens `tel:`) et `33624836448` (liens `wa.me`)
+- **Téléphone / WhatsApp** : actuellement `04 48 47 24 84`. Pour changer,
+  remplacer `+33448472484` (liens `tel:`) et `33624125779` (liens `wa.me`)
   dans tous les fichiers `.html` et dans `js/main.js`.
 - **Nom de domaine** : `taxi-conventionne06.fr` (déjà réservé et branché sur
   Netlify - voir ci-dessous).

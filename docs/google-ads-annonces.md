@@ -27,7 +27,7 @@ H4 | Prise en charge CPAM
 H5 | Sur prescription médicale
 H6 | Allers-retours toute l'année
 H7 | Disponible 7j/7
-H8 | Appelez le 06 24 83 64 48
+H8 | Appelez le 04 48 47 24 84
 H9 | Planning de séances organisé
 H10 | Taxi conventionné CPAM Nice
 H11 | Sans avance de frais (ALD)
@@ -56,7 +56,7 @@ H4 | Retour dès la fin de la séance
 H5 | Trajet tout en douceur
 H6 | Sur prescription médicale
 H7 | Prise en charge CPAM
-H8 | Appelez le 06 24 83 64 48
+H8 | Appelez le 04 48 47 24 84
 H9 | Tout au long du traitement
 H10 | Disponible 7j/7
 H11 | Chauffeur habituel si possible
@@ -85,7 +85,7 @@ H4 | Aller-retour à chaque séance
 H5 | Horaires de séance respectés
 H6 | Sur prescription en série
 H7 | Prise en charge CPAM
-H8 | Appelez le 06 24 83 64 48
+H8 | Appelez le 04 48 47 24 84
 H9 | Disponible 7j/7
 H10 | Séances de plusieurs semaines
 H11 | Chauffeur habituel si possible
@@ -111,7 +111,7 @@ D4 | Nice et Côte d'Azur, 7j/7. Donnez-nous vos dates de séances, on s'occupe 
 
 ## Extensions à activer
 
-- **Appel** : 06 24 83 64 48, comptée comme conversion à partir de 30 secondes.
+- **Appel** : 04 48 47 24 84, comptée comme conversion à partir de 30 secondes.
 - **Liens annexes** : « Dialyse », « Chimiothérapie », « Radiothérapie », « Réserver en ligne » (page d'accueil, section réservation).
 - **Accroches** : « Conventionné CPAM », « 7j/7 jours fériés compris », « Sur prescription médicale », « Chauffeur habituel ».
 - **Zone géographique** : Nice (priorité), Saint-Laurent-du-Var, Cagnes-sur-Mer. Retirer Carros : 0,33 € par jour, trop peu pour donner des données.

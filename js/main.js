@@ -488,7 +488,7 @@
           if (result.status !== 200 || !json.ok) {
             afficherStatus(
               "error",
-              "Votre demande n'a pas pu être envoyée automatiquement. Merci d'appeler directement le 06 24 83 64 48."
+              "Votre demande n'a pas pu être envoyée automatiquement. Merci d'appeler directement le 04 48 47 24 84."
             );
             return;
           }
@@ -505,7 +505,7 @@
             afficherStatus(
               "error",
               "Votre demande n'a pas pu être enregistrée. Merci d'appeler directement le " +
-              "06 24 83 64 48 pour confirmer votre course."
+              "04 48 47 24 84 pour confirmer votre course."
             );
             return;
           }
@@ -528,7 +528,7 @@
         .catch(function () {
           afficherStatus(
             "error",
-            "Votre demande n'a pas pu être envoyée (connexion). Merci d'appeler directement le 06 24 83 64 48."
+            "Votre demande n'a pas pu être envoyée (connexion). Merci d'appeler directement le 04 48 47 24 84."
           );
         })
         .finally(function () {
