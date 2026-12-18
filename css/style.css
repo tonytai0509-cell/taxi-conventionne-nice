@@ -1497,6 +1497,6 @@ body.resa-ouverte { overflow: hidden; }
 .glisser-appel.en-cours .glisser-appel-bouton { animation: none; cursor: grabbing; }
 .glisser-appel.retour .glisser-appel-bouton { transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
 @keyframes indiceGlisser { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(16px); } 90% { transform: translateX(0); } }
-.glisser-appel-sous { text-align: center; margin: 8px auto 14px; color: rgba(247,245,239,.8); font-size: .8rem; }
+.glisser-appel { margin-bottom: 14px; }
 .btn-hero-rappel { border-radius: 99px; border-color: rgba(215,174,85,.55); background: rgba(255,255,255,.03); font-size: .9rem; padding: 14px 20px; }
 @media (prefers-reduced-motion: reduce) { .glisser-appel-texte, .glisser-appel-bouton { animation: none; } }
