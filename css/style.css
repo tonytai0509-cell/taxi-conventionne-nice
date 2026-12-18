@@ -1632,3 +1632,5 @@ body.resa-ouverte { overflow: hidden; }
 body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 /* Logo EasyTaxi sur l'icône de l'appli « Réserver » */
 .tel-app-resa-icone img { width: 72px; height: auto; display: block; }
+/* « by EasyTaxi » un peu plus haut et légèrement décalé à gauche */
+.site-header .logo-text-block::before { top: -4px; left: -10px; }
