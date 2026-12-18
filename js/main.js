@@ -574,7 +574,7 @@ window.__cibleCarteResa = function (carte) {
 // de réservation, la page se cale doucement dessus (centrée entre l'en-tête et la barre
 // du bas). Une seule fois par passage, pour ne jamais empêcher de continuer à descendre.
 (function () {
-  var carte = document.querySelector(".carte-resa");
+  var carte = document.querySelector(".tel-resa") || document.querySelector(".carte-resa");
   if (!carte || !window.matchMedia) return;
   if (!window.matchMedia("(max-width: 720px)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -645,4 +645,45 @@ window.__cibleCarteResa = function (carte) {
     if (appelVoulu) { appelVoulu = false; return; }
     if (Date.now() < bloquerJusqua) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+})();
+
+// Téléphone de réservation : les champs se remplissent tout seuls, on « appuie » sur
+// Réserver, puis « Demande envoyée ✓ » ; ça recommence tant que le téléphone est à l'écran.
+(function () {
+  var tel = document.querySelector(".tel-resa");
+  if (!tel || !window.IntersectionObserver) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var champs = tel.querySelectorAll(".tel-resa-saisie");
+  var bouton = tel.querySelector(".tel-resa-bouton");
+  var ok = tel.querySelector(".tel-resa-ok");
+  var visible = false, enCours = false;
+  function attendre(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function taper(el) {
+    var texte = el.getAttribute("data-texte"), i = 0;
+    el.textContent = ""; el.classList.add("tape");
+    return new Promise(function (r) {
+      (function lettre() {
+        if (i <= texte.length) { el.textContent = texte.slice(0, i++); setTimeout(lettre, 70); }
+        else { el.classList.remove("tape"); r(); }
+      })();
+    });
+  }
+  function tour() {
+    if (!visible) { enCours = false; return; }
+    enCours = true;
+    ok.classList.remove("on");
+    champs.forEach(function (c) { c.textContent = ""; });
+    attendre(500)
+      .then(function () { return taper(champs[0]); })
+      .then(function () { return attendre(300); })
+      .then(function () { return taper(champs[1]); })
+      .then(function () { return attendre(600); })
+      .then(function () { bouton.classList.add("appui"); return attendre(180); })
+      .then(function () { bouton.classList.remove("appui"); ok.classList.add("on"); return attendre(2600); })
+      .then(tour);
+  }
+  new IntersectionObserver(function (e) {
+    visible = e[0].isIntersecting;
+    if (visible && !enCours) tour();
+  }, { threshold: 0.3 }).observe(tel);
 })();
