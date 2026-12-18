@@ -1686,3 +1686,8 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .mobile-action-bar .btn-primary:active { transform: scale(.98); }
 @keyframes tourAppel { to { --tour-appel: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .mobile-action-bar .btn-primary::before { animation: none; } }
+/* Bouton « Appeler » : contour doré fixe, et plus de carré au moment de l'appui */
+.mobile-action-bar .btn-primary::before { animation: none; --tour-appel: 200deg; }
+.mobile-action-bar .btn { -webkit-tap-highlight-color: transparent; }
+.mobile-action-bar .btn:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.mobile-action-bar .btn-primary:focus:not(:focus-visible) { box-shadow: 0 8px 20px -10px rgba(215,174,85,.7); }
