@@ -546,14 +546,61 @@
   if (!fenetre || typeof fenetre.showModal !== "function") return;
   var cadre = fenetre.querySelector("iframe");
   var URL_CAREE = "https://caree.fr/r/ZZ9Q4U?embed=1";
+  var calmes = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var telSource = null;
+  // Rectangle final de la fenêtre (en bas sur téléphone, centrée sur ordinateur).
+  function cibleFenetre() {
+    var W = window.innerWidth, H = window.innerHeight, w = Math.min(W, 640);
+    var h = W >= 700 ? H * 0.86 : Math.min(H * 0.9, H);
+    return { left: (W - w) / 2, top: W >= 700 ? (H - h) / 2 : H - h, width: w, height: h, rayon: 22 };
+  }
+  // Le téléphone « s'agrandit » : un cadre de téléphone part de sa place et grandit
+  // jusqu'à la taille de la fenêtre, puis la vraie fenêtre Caree prend le relais.
+  function zoom(depuis, vers, sens) {
+    var voile = document.createElement("div");
+    voile.className = "tel-zoom-voile";
+    var cadreTel = document.createElement("div");
+    cadreTel.className = "tel-zoom";
+    cadreTel.innerHTML = '<div class="tel-zoom-ecran"><span>Centrale Taxi <em>Nice</em></span><b>Réserver votre transport</b></div>';
+    document.body.appendChild(voile);
+    document.body.appendChild(cadreTel);
+    function boite(r) { return { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: r.rayon + "px" }; }
+    var duree = 520, courbe = "cubic-bezier(.2,.8,.2,1)";
+    var a = cadreTel.animate([boite(depuis), boite(vers)], { duration: duree, easing: courbe, fill: "forwards" });
+    voile.animate(sens === "ouvrir" ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: duree, fill: "forwards" });
+    return a.finished.then(function () { return function () { voile.remove(); cadreTel.remove(); }; });
+  }
+  function rectTel(t) { var r = t.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, rayon: 48 }; }
   function ouvrir(e) {
     e.preventDefault();
     if (!cadre.getAttribute("src")) cadre.setAttribute("src", URL_CAREE);
-    fenetre.showModal();
-    document.body.classList.add("resa-ouverte");
+    var tel = e.currentTarget.classList.contains("tel-resa") ? e.currentTarget : null;
+    if (!tel || calmes || !Element.prototype.animate) {
+      fenetre.showModal();
+      document.body.classList.add("resa-ouverte");
+      return;
+    }
+    telSource = tel;
+    tel.classList.add("tel-cache");
+    zoom(rectTel(tel), cibleFenetre(), "ouvrir").then(function (nettoyer) {
+      fenetre.classList.add("depuis-tel");
+      fenetre.showModal();
+      document.body.classList.add("resa-ouverte");
+      setTimeout(nettoyer, 60);
+    });
   }
   document.querySelectorAll("[data-ouvrir-resa]").forEach(function (a) { a.addEventListener("click", ouvrir); });
-  fenetre.addEventListener("close", function () { document.body.classList.remove("resa-ouverte"); });
+  fenetre.addEventListener("close", function () {
+    document.body.classList.remove("resa-ouverte");
+    fenetre.classList.remove("depuis-tel");
+    var tel = telSource; telSource = null;
+    if (!tel) return;
+    // Retour : la fenêtre redevient le téléphone, qui reprend sa place.
+    zoom(cibleFenetre(), rectTel(tel), "fermer").then(function (nettoyer) {
+      tel.classList.remove("tel-cache");
+      nettoyer();
+    });
+  });
   fenetre.querySelector("[data-fermer-resa]").addEventListener("click", function () { fenetre.close(); });
   fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
 })();

@@ -1585,3 +1585,17 @@ body.resa-ouverte { overflow: hidden; }
 .tel-resa-pied { margin: 14px 0 0; color: var(--ink-soft, #55606e); font-weight: 600; }
 .tel-resa-monaco { margin: 6px 0 0; font-size: .85rem; color: #b5862f; }
 @media (prefers-reduced-motion: reduce) { .tel-resa, .tel-ombre { animation: none; } }
+
+/* Le téléphone qui s'agrandit jusqu'à la fenêtre de réservation (et inversement) */
+.tel-zoom-voile { position: fixed; inset: 0; z-index: 1000; background: rgba(3,8,16,.6); pointer-events: none; }
+.tel-zoom { position: fixed; z-index: 1001; padding: 9px; box-sizing: border-box; pointer-events: none;
+  background: linear-gradient(135deg, #5b5f66 0%, #d9dbde 18%, #8e9298 32%, #3a3d42 50%, #b9bcc1 70%, #6a6e74 85%, #2c2f33 100%);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+.tel-zoom-ecran { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 22px 20px; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 60% at 50% 0%, #17365e, #071a33 70%); color: #fff; }
+.tel-zoom-ecran span { font: 700 .7rem var(--font-body, Inter, sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #9fb4cc; }
+.tel-zoom-ecran em { font-style: normal; color: #d7ae55; }
+.tel-zoom-ecran b { font: 400 1.2rem 'Archivo Black', sans-serif; }
+.tel-resa.tel-cache { visibility: hidden; }
+.fenetre-resa.depuis-tel { animation: fenetreApparait .25s ease-out; }
+@keyframes fenetreApparait { from { opacity: 0; } to { opacity: 1; } }
