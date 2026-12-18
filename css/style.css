@@ -1696,3 +1696,11 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .mobile-action-bar .btn-primary::before { background: linear-gradient(135deg, #f5dc94, #d7ae55 50%, #f0d58a); }
 .mobile-action-bar .btn-primary::after { background: linear-gradient(180deg, #123260, #0a2142); }
 .mobile-action-bar .btn-primary:focus:not(:focus-visible) { box-shadow: none; }
+
+/* ===== Pied de page : logo EasyTaxi en filigrane, très discret, derrière le texte ===== */
+.site-footer { position: relative; overflow: hidden; isolation: isolate; }
+.site-footer::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 42%; width: min(94%, 460px); aspect-ratio: 400 / 219;
+  transform: translate(-50%, -50%); background: url("../icons/logo-easytaxi-complet-or.png") center / contain no-repeat;
+  opacity: .08; pointer-events: none;
+}
