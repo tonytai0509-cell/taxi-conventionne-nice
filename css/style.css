@@ -1455,14 +1455,6 @@ body.resa-ouverte { overflow: hidden; }
   .hero-title-box::before, .hero-title-gold { animation: none; }
 }
 
-/* Logo EasyTaxi en or, en bas à droite de la photo d'en-tête (comme une signature).
-   Sur téléphone, il apparaît en fondu à la fin du glissement vers le taxi. */
-.hero-photo img.hero-photo-logo { position: absolute; right: 14px; bottom: 14px; width: 118px; height: auto; object-fit: contain; transform: none; z-index: 2; pointer-events: none; animation: none;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); }
-@media (min-width: 700px) { .hero-photo img.hero-photo-logo { width: 160px; right: 28px; bottom: 26px; } }
-@media (max-width: 699px) { .hero-photo img.hero-photo-logo { animation: logoSignature 1s ease-out 6s both; } }
-@keyframes logoSignature { from { opacity: 0; transform: translateY(6px); } to { opacity: .95; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-photo img.hero-photo-logo { animation: none; } }
 
 /* En-tête allégé : plus de « SERVICE CONVENTIONNÉ » sous le nom */
 .site-header .logo-tagline { display: none; }
