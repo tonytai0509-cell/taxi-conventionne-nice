@@ -1665,3 +1665,24 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .soin-lien-texte small { font-size: .74rem; color: #6b5226; }
 .soin-lien-fleche { position: relative; z-index: 3; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   background: rgba(7,26,51,.9); color: #f5dc94; font-size: 1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+/* ===== Bouton « Appeler » de la barre du bas : bleu nuit, contour doré dont la lumière tourne ===== */
+@property --tour-appel { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.mobile-action-bar .btn-primary {
+  position: relative; z-index: 0; isolation: isolate; border: 0; border-radius: 16px;
+  background: radial-gradient(120% 120% at 50% 0%, #1b3a63, #071a33 70%); color: #f5dc94; font-weight: 800; letter-spacing: .03em;
+  box-shadow: 0 8px 20px -10px rgba(215,174,85,.7);
+}
+.mobile-action-bar .btn-primary::before {
+  content: ""; position: absolute; inset: -2px; z-index: -2; border-radius: 18px;
+  background: conic-gradient(from var(--tour-appel), #b8893a, #d7ae55 20%, #fff3c9 30%, #d7ae55 40%, #3a2e14 60%, #b8893a 80%, #fff3c9 90%, #b8893a);
+  animation: tourAppel 4s linear infinite;
+}
+.mobile-action-bar .btn-primary::after {
+  content: ""; position: absolute; inset: 1px; z-index: -1; border-radius: 15px;
+  background: radial-gradient(120% 120% at 50% 0%, #1b3a63, #071a33 70%);
+}
+.mobile-action-bar .btn-primary svg { color: #f5dc94; }
+.mobile-action-bar .btn-primary:active { transform: scale(.98); }
+@keyframes tourAppel { to { --tour-appel: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .mobile-action-bar .btn-primary::before { animation: none; } }
