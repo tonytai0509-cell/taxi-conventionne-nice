@@ -1746,3 +1746,26 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   .tel-resa-etapes strong { display: block; color: #071a33; font-size: 1rem; }
   .tel-resa-etapes span { color: #5b6676; font-size: .9rem; }
 }
+
+/* ===== Contact sur ordinateur : titre sur une ligne et deux grandes cartes côte à côte ===== */
+.ct-cartes { display: none; }
+@media (min-width: 900px) {
+  #contact .contact-inner { max-width: 980px; }
+  #contact h2 { max-width: none; white-space: nowrap; }
+  #contact .contact-actions { display: none; }
+  .ct-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; text-align: left; }
+  .ct-carte { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 22px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+  .ct-carte:hover { transform: translateY(-2px); }
+  .ct-tel { background: linear-gradient(180deg, #123260, #0a2142); color: #fff; box-shadow: 0 0 0 2px #d7ae55, 0 18px 32px -20px rgba(7,26,51,.8); }
+  .ct-wa { background: #fff; color: #071a33; border: 1px solid #e6dcc3; box-shadow: 0 18px 32px -24px rgba(7,26,51,.5); }
+  .ct-ic { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; }
+  .ct-tel .ct-ic { background: linear-gradient(135deg, #f5dc94, #d7ae55); color: #071a33; }
+  .ct-wa .ct-ic { background: #25d366; color: #fff; }
+  .ct-txt small { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a93a0; }
+  .ct-tel .ct-txt small { color: #d7ae55; }
+  .ct-txt b { display: block; margin: 2px 0; font: 400 1.6rem/1.15 'Archivo Black', sans-serif; letter-spacing: .02em; }
+  .ct-wa .ct-txt b { font-size: 1.3rem; }
+  .ct-txt em { display: block; font-style: normal; font-size: .88rem; opacity: .75; }
+  .ct-fl { margin-left: auto; font-size: 1.8rem; font-weight: 800; color: #d7ae55; }
+  .ct-wa .ct-fl { color: #25a35a; }
+}
