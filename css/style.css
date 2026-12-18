@@ -1492,3 +1492,20 @@ body.resa-ouverte { overflow: hidden; }
 .glisser-appel { margin-bottom: 14px; }
 .btn-hero-rappel { border-radius: 99px; border-color: rgba(215,174,85,.55); background: rgba(255,255,255,.03); font-size: .9rem; padding: 14px 20px; }
 @media (prefers-reduced-motion: reduce) { .glisser-appel-texte, .glisser-appel-bouton { animation: none; } }
+
+/* ===== Zone desservie (accueil) : version discrète, plus de pastilles.
+   Villes à la suite séparées par des points dorés, hôpitaux en liste simple ===== */
+#zone .zone-group-label { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+#zone .zone-group-label::after { content: ""; flex: 1; height: 1px; background: rgba(215,174,85,.5); }
+#zone .zone-chips { display: block; line-height: 1.9; }
+#zone .zone-chips li { display: inline; white-space: nowrap; }
+#zone .zone-chips li a { display: inline; background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0;
+  font-size: .95rem; font-weight: 500; color: #1c2c44; }
+#zone .zone-chips li a:hover { background: none; color: #b5862f; text-decoration: underline; text-underline-offset: 3px; }
+#zone .zone-chips li:not(:last-child)::after { content: "·"; color: #d7ae55; font-weight: 800; margin: 0 9px; }
+#zone .zone-chips-medical { line-height: 1.5; }
+#zone .zone-chips-medical li { display: block; padding: 3px 0; }
+#zone .zone-chips-medical li:not(:last-child)::after { content: none; }
+#zone .zone-chips-medical li a::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  background: #1d4f91; margin-right: 10px; vertical-align: middle; }
+#zone .zone-footnote { font-size: .82rem; color: #7a8696; font-style: italic; }
