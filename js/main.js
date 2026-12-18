@@ -594,3 +594,55 @@ window.__cibleCarteResa = function (carte) {
     minuteur = setTimeout(verifier, 160);
   }, { passive: true });
 })();
+
+// « Glissez pour appeler » : la pastille suit le doigt ; arrivée au bout (80 %), l'appel
+// part (même clic que le lien, donc même suivi Google Ads). Un simple appui appelle aussi.
+(function () {
+  var zone = document.querySelector(".glisser-appel");
+  if (!zone) return;
+  var pastille = zone.querySelector(".glisser-appel-bouton");
+  var texte = zone.querySelector(".glisser-appel-texte");
+  var depart = null, dx = 0, glisse = false, appelVoulu = false, bloquerJusqua = 0;
+  function max() { return zone.clientWidth - pastille.offsetWidth - 10; }
+  function placer(x) {
+    pastille.style.transform = "translateX(" + x + "px)";
+    texte.style.opacity = String(Math.max(0, 1 - x / (max() * 0.6)));
+  }
+  // Empêche le « glisser-déposer » du lien par le navigateur (sinon la glissade est annulée).
+  zone.setAttribute("draggable", "false");
+  zone.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  pastille.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse") e.preventDefault();
+    depart = e.clientX; dx = 0; glisse = false;
+    zone.classList.add("en-cours"); zone.classList.remove("retour");
+    try { pastille.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  pastille.addEventListener("pointermove", function (e) {
+    if (depart === null) return;
+    dx = Math.min(Math.max(0, e.clientX - depart), max());
+    if (dx > 6) glisse = true;
+    placer(dx);
+  });
+  function fin() {
+    if (depart === null) return;
+    depart = null;
+    zone.classList.remove("en-cours");
+    // Après une glissade, le navigateur envoie aussi un clic : on l'ignore (sinon double appel).
+    if (glisse) bloquerJusqua = Date.now() + 800;
+    if (glisse && dx >= max() * 0.8) {
+      placer(max());
+      appelVoulu = true;
+      zone.click();
+      setTimeout(function () { zone.classList.add("retour"); placer(0); }, 900);
+    } else {
+      zone.classList.add("retour"); placer(0);
+    }
+  }
+  pastille.addEventListener("pointerup", fin);
+  pastille.addEventListener("pointercancel", fin);
+  // Clic voulu (fin de glissade) : il passe ; clic parasite juste après une glissade : bloqué.
+  zone.addEventListener("click", function (e) {
+    if (appelVoulu) { appelVoulu = false; return; }
+    if (Date.now() < bloquerJusqua) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+})();
