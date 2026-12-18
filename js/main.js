@@ -647,8 +647,7 @@ window.__cibleCarteResa = function (carte) {
   }, true);
 })();
 
-// Téléphone de réservation : écran verrouillé. On glisse vers le haut (ou on touche)
-// pour déverrouiller ; l'écran d'accueil montre l'appli « Réserver » qui ouvre Caree.
+// Téléphone de réservation : écran verrouillé. On le touche pour le déverrouiller ; l'écran d'accueil montre l'appli « Réserver » qui ouvre Caree.
 // Le téléphone se reverrouille quand il sort de l'écran.
 (function () {
   var tel = document.getElementById("telResa");
@@ -656,27 +655,8 @@ window.__cibleCarteResa = function (carte) {
   var verrou = tel.querySelector(".tel-verrou");
   function ouvrir() { tel.classList.add("ouvert"); }
   verrou.addEventListener("click", ouvrir);
-  // Glisser vers le haut n'importe où sur l'écran verrouillé : il suit le doigt
-  var y0 = null, bouge = false;
-  verrou.addEventListener("pointerdown", function (e) {
-    y0 = e.clientY; bouge = false;
-    try { verrou.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  verrou.addEventListener("pointermove", function (e) {
-    if (y0 === null) return;
-    var dy = Math.min(0, e.clientY - y0);
-    if (dy < -4) bouge = true;
-    verrou.style.transition = "none";
-    verrou.style.transform = "translateY(" + dy + "px)";
-  });
-  function fin(e) {
-    if (y0 === null) return;
-    var dy = e.clientY - y0; y0 = null;
-    verrou.style.transition = ""; verrou.style.transform = "";
-    if (dy < -30 || !bouge) ouvrir();
-  }
-  verrou.addEventListener("pointerup", fin);
-  verrou.addEventListener("pointercancel", function () { y0 = null; verrou.style.transition = ""; verrou.style.transform = ""; });
+  // Seul un vrai appui déverrouille : faire défiler la page avec le doigt sur le
+  // téléphone ne déclenche rien (le navigateur n'envoie pas de clic pendant un défilement).
   // L'heure de l'écran verrouillé est l'heure réelle du visiteur
   var heures = tel.querySelectorAll(".tel-grande-heure, .tel-heure-barre");
   var date = tel.querySelector(".tel-date");
