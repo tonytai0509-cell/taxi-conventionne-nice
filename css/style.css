@@ -1691,3 +1691,8 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .mobile-action-bar .btn { -webkit-tap-highlight-color: transparent; }
 .mobile-action-bar .btn:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .mobile-action-bar .btn-primary:focus:not(:focus-visible) { box-shadow: 0 8px 20px -10px rgba(215,174,85,.7); }
+/* Bouton « Appeler » plus net : bleu nuit uni, contour doré régulier, sans zones d'ombre */
+.mobile-action-bar .btn-primary { background: #0c2547; box-shadow: none; }
+.mobile-action-bar .btn-primary::before { background: linear-gradient(135deg, #f5dc94, #d7ae55 50%, #f0d58a); }
+.mobile-action-bar .btn-primary::after { background: linear-gradient(180deg, #123260, #0a2142); }
+.mobile-action-bar .btn-primary:focus:not(:focus-visible) { box-shadow: none; }
