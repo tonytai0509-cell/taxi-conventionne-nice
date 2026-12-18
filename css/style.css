@@ -1634,3 +1634,34 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .tel-app-resa-icone img { width: 72px; height: auto; display: block; }
 /* « by EasyTaxi » un peu plus haut et légèrement décalé à gauche */
 .site-header .logo-text-block::before { top: -4px; left: -10px; }
+
+/* ===== Liens radiothérapie / chimiothérapie / dialyse en forme de gélules :
+   coque bleu nuit (icône) emboîtée dans une coque dorée (texte), volume, reflet, ombre ===== */
+.soins-liens { gap: 12px; }
+.soin-lien {
+  position: relative; min-height: 56px; padding: 0 16px 0 calc(28% + 18px); gap: 8px; border-radius: 999px; overflow: visible;
+  background: linear-gradient(180deg, #fff8e1 0%, #f3e1a8 30%, #e2c47a 62%, #c9a24f 88%, #e8cf8c 100%);
+  box-shadow: 0 12px 18px -12px rgba(7,26,51,.6), 0 3px 5px -3px rgba(7,26,51,.35), inset 0 -3px 5px rgba(120,84,20,.25), inset 0 1px 0 rgba(255,255,255,.8);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.soin-lien:hover { transform: translateY(-1px); }
+.soin-lien:active { transform: scale(.98); }
+/* Reflet de lumière le long de la gélule */
+.soin-lien::before { content: ""; position: absolute; z-index: 2; left: 16px; right: 22px; top: 6px; height: 7px; border-radius: 7px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,.15), rgba(255,255,255,.75) 18%, rgba(255,255,255,.35) 60%, rgba(255,255,255,0)); }
+/* Coque bleu nuit (côté gauche) */
+.soin-lien-icone {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 28%; height: auto; border-radius: 999px 6px 6px 999px; z-index: 1;
+  background: linear-gradient(180deg, #3a5f92 0%, #14325e 28%, #0a2146 55%, #051329 85%, #12305a 100%);
+  color: #f5dc94; box-shadow: inset 0 -3px 5px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.soin-lien-icone svg { width: 20px; height: 20px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+/* Bourrelet d'emboîtement entre les deux coques */
+.soin-lien-icone::after { content: ""; position: absolute; right: -5px; top: -2px; bottom: -2px; width: 9px; border-radius: 5px;
+  background: linear-gradient(180deg, #4b6fa3 0%, #0f2a52 40%, #061633 80%, #1a3a68 100%);
+  box-shadow: 2px 0 3px rgba(7,26,51,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+.soin-lien-texte { position: relative; z-index: 3; }
+.soin-lien-texte b { font-size: .92rem; color: #071a33; letter-spacing: .01em; }
+.soin-lien-texte small { font-size: .74rem; color: #6b5226; }
+.soin-lien-fleche { position: relative; z-index: 3; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(7,26,51,.9); color: #f5dc94; font-size: 1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
