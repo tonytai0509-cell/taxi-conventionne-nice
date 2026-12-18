@@ -1422,3 +1422,40 @@ body.resa-ouverte { overflow: hidden; }
   @keyframes zoomSoir { from { transform: scale(1.06); } to { transform: scale(1); } }
 }
 @media (prefers-reduced-motion: reduce) { .hero-photo img { animation: none !important; } }
+
+/* ===== Cadre du titre « TAXI CONVENTIONNÉ CPAM À NICE » embelli :
+   contour doré avec une lumière qui en fait le tour, étoile dans une encoche,
+   fond légèrement éclairé et reflet qui passe sur « CPAM À NICE » ===== */
+@property --tour-cadre { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.hero-title-box {
+  position: relative;
+  border-color: transparent;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(215,174,85,.16), transparent 60%),
+    linear-gradient(180deg, #0c2547, #071a33);
+  box-shadow: 0 18px 36px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hero-title-box::before {
+  content: ""; position: absolute; inset: -1.5px; border-radius: 19px; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--tour-cadre),
+    rgba(215,174,85,.6) 0deg, rgba(215,174,85,.6) 290deg, #fff3c9 325deg, #f5dc94 340deg, rgba(215,174,85,.6) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: tourCadre 6s linear infinite;
+}
+@keyframes tourCadre { to { --tour-cadre: 360deg; } }
+.hero-title-box::after {
+  content: "★"; position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%);
+  padding: 6px 14px; background: radial-gradient(closest-side, #081c37 55%, rgba(8,28,55,0)); color: #f5dc94; font-size: 14px; line-height: 1;
+  text-shadow: 0 0 10px rgba(245,220,148,.8);
+}
+.hero-title-gold {
+  background: linear-gradient(100deg, #d7ae55 0%, #d7ae55 40%, #fff1c4 50%, #d7ae55 60%, #d7ae55 100%);
+  background-size: 250% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: refletTitre 5s ease-in-out 1.2s infinite;
+}
+@keyframes refletTitre { 0% { background-position: 100% 0; } 35%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-box::before, .hero-title-gold { animation: none; }
+}
