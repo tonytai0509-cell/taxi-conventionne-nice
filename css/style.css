@@ -1775,3 +1775,19 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .hopital-infos li { color: var(--ink-soft, #55606e); }
 .hopital-infos strong { color: var(--navy-900, #071a33); margin-right: 4px; }
 .zone-chips + .local-final-cta { margin-top: 36px; }
+
+/* ===== Haut de page sur ordinateur : la photo occupe tout l'écran, le texte est posé dessus à gauche ===== */
+@media (min-width: 1000px) {
+  .hero-v2 { position: relative; min-height: calc(100vh - 80px); display: flex; align-items: center; overflow: hidden; background: #071a33; }
+  .hero-v2 .hero-photo { position: absolute; inset: 0; height: auto; max-height: none; min-height: 0; }
+  .hero-v2 .hero-photo img { object-position: 60% 55%; }
+  .hero-v2 .hero-photo-fade { background:
+    linear-gradient(90deg, rgba(7,26,51,.96) 0%, rgba(7,26,51,.85) 30%, rgba(7,26,51,.35) 55%, rgba(7,26,51,0) 75%),
+    linear-gradient(180deg, rgba(7,26,51,0) 70%, rgba(7,26,51,.7) 100%); }
+  .hero-v2 .hero-content { position: relative; z-index: 2; background: none; text-align: left; width: 100%; max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+  .hero-v2 .hero-content > * { max-width: 520px; margin-left: 0; margin-right: 0; }
+  .hero-v2 .hero-title-box { padding: 26px 30px; }
+  .hero-v2 .hero-title-box h1 { font-size: 2.9rem; text-align: left; }
+  .hero-v2 .hero-trust-row { justify-content: flex-start; }
+  .hero-v2 .hero-v2-subtitle { font-size: 1.1rem; }
+}
