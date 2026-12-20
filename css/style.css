@@ -1807,3 +1807,29 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   #pourquoi .why-item h3 { color: #f5dc94; font-size: 1.05rem; }
   #pourquoi .why-item p { color: rgba(255,255,255,.78); }
 }
+
+/* ===== « Réservez en 3 étapes » sur ordinateur : un trajet doré relie les 3 étapes ===== */
+.step-ico, .step-tag { display: none; }
+@media (min-width: 900px) {
+  #comment { background: var(--paper-alt); }
+  #comment .section-eyebrow, #comment h2 { text-align: center; margin-left: auto; margin-right: auto; }
+  #comment .steps { position: relative; gap: 28px; margin-top: 46px; }
+  #comment .steps::before { content: ""; position: absolute; top: 44px; left: 16.6%; right: 16.6%; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--gold-500) 0 10px, transparent 10px 18px); }
+  #comment .step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 22px 10px; background: none; }
+  #comment .step-number { display: none; }
+  #comment .step-ico { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+    width: 88px; height: 88px; margin: 0 auto 22px; border-radius: 50%; background: var(--navy-900); color: var(--gold-400);
+    box-shadow: 0 0 0 8px var(--paper-alt), 0 0 0 9px rgba(200,162,74,.45), var(--shadow-md);
+    transition: transform .25s ease; }
+  #comment .step:last-child .step-ico { background: linear-gradient(145deg, #e7c77a, #c8a24a); color: var(--navy-900); }
+  #comment .step-ico b { position: absolute; top: -2px; right: -2px; width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: #fff; color: var(--navy-900);
+    font: 400 .85rem/1 var(--font-head); box-shadow: 0 0 0 2px var(--gold-500); }
+  #comment .step:hover .step-ico { transform: translateY(-4px); }
+  #comment .step h3 { font-size: 1.12rem; margin-bottom: 10px; }
+  #comment .step p { max-width: 30ch; margin: 0 auto 16px; color: var(--ink-soft); }
+  #comment .step-ico svg { width: 32px; height: 32px; }
+  #comment .step-tag { display: inline-block; margin-top: auto; padding: 6px 14px; border-radius: 999px;
+    font-size: .78rem; font-weight: 600; color: var(--navy-800); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+}
