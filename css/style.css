@@ -1941,3 +1941,14 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   .conductrice-actions { grid-column: auto; margin: 0; }
   .conductrice-btn { width: auto; white-space: nowrap; }
 }
+
+/* ===== Menu PC : liens sur une seule ligne (7 liens avec « Taxi femme ») ===== */
+@media (min-width: 901px) {
+  .main-nav a { white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  .main-nav { gap: 18px; font-size: .88rem; }
+}
+@media (min-width: 901px) and (max-width: 1139px) {
+  .main-nav a[href$="#zone"], .main-nav a[href$="#pourquoi"] { display: none; }
+}
