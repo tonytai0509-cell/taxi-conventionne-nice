@@ -1833,3 +1833,21 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   #comment .step-tag { display: inline-block; margin-top: auto; padding: 6px 14px; border-radius: 999px;
     font-size: .78rem; font-weight: 600; color: var(--navy-800); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
 }
+
+/* ===== Chiffres sur ordinateur : un seul panneau nuit sur la photo, chiffres dorés séparés par des filets ===== */
+.stat-ico { display: none; }
+@media (min-width: 900px) {
+  .stats-section { padding: 30px 0 70px; }
+  .stats-grid { position: relative; gap: 0; border-radius: 26px; overflow: hidden; isolation: isolate;
+    background: linear-gradient(100deg, rgba(7,26,51,.95) 0%, rgba(7,26,51,.86) 55%, rgba(7,26,51,.72) 100%), url("../icons/hero-taxi-soir.webp") center 60% / cover;
+    box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(215,174,85,.35); }
+  .stat-card { position: relative; background: none; border: 0; border-radius: 0; padding: 46px 30px 42px; }
+  .stat-card + .stat-card::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(215,174,85,.6), transparent); }
+  .stat-ico { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 18px;
+    border-radius: 50%; color: #d7ae55; box-shadow: inset 0 0 0 1px rgba(215,174,85,.55); }
+  .stat-number { font-size: 3.6rem; margin-bottom: 14px; color: #e3c77d;
+    background: linear-gradient(180deg, #f5dc94 0%, #d7ae55 60%, #b8903c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  .stat-label::before { content: ""; display: block; width: 28px; height: 2px; margin: 0 auto 14px; border-radius: 2px; background: #d7ae55; }
+}
