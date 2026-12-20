@@ -1769,3 +1769,9 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   .ct-fl { margin-left: auto; font-size: 1.8rem; font-weight: 800; color: #d7ae55; }
   .ct-wa .ct-fl { color: #25a35a; }
 }
+
+/* ===== Pages hôpitaux : fiche pratique de l'établissement ===== */
+.hopital-infos { list-style: none; margin: 20px 0 0; padding: 18px 20px; display: grid; gap: 10px; background: #fff; border: 1px solid #ece4d0; border-left: 4px solid #d7ae55; border-radius: 14px; max-width: 640px; }
+.hopital-infos li { color: var(--ink-soft, #55606e); }
+.hopital-infos strong { color: var(--navy-900, #071a33); margin-right: 4px; }
+.zone-chips + .local-final-cta { margin-top: 36px; }
