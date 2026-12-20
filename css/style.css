@@ -1851,3 +1851,30 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   .stat-label { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
   .stat-label::before { content: ""; display: block; width: 28px; height: 2px; margin: 0 auto 14px; border-radius: 2px; background: #d7ae55; }
 }
+
+/* ===== Avis sur ordinateur : note à gauche, avis en cartes à droite ===== */
+.review-av, .review-card footer small { display: none; }
+@media (min-width: 900px) {
+  #avis .container { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  #avis .section-eyebrow, #avis h2, #avis .reviews-summary, #avis .reviews-cta { grid-column: 1; }
+  #avis .reviews-grid { grid-column: 2; grid-row: 1 / span 5; gap: 18px; }
+  #avis h2 { margin-bottom: 26px; }
+  #avis .reviews-summary { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; margin: 0;
+    padding: 26px 28px; border-radius: 20px; background: radial-gradient(120% 120% at 0% 0%, #17365e, #071a33 70%);
+    box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(215,174,85,.4); }
+  #avis .reviews-score { grid-row: 1 / span 2; font: 400 3.4rem/1 var(--font-head); color: #e3c77d;
+    background: linear-gradient(180deg, #f5dc94, #c8a24a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  #avis .reviews-stars { font-size: 1.2rem; color: #d7ae55; }
+  #avis .reviews-count { color: rgba(255,255,255,.75); font-size: .9rem; }
+  #avis .reviews-cta { margin: 18px 0 0; }
+  #avis .review-card { position: relative; display: flex; flex-direction: column; padding: 26px 26px 22px; background: #fff;
+    border: 0; border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(11,31,58,.35), inset 0 0 0 1px var(--line);
+    transition: transform .2s ease, box-shadow .2s ease; }
+  #avis .review-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -18px rgba(11,31,58,.45), inset 0 0 0 1px rgba(200,162,74,.6); }
+  #avis .review-card::before { content: "\201C"; position: absolute; top: 6px; right: 20px; font: 400 4.6rem/1 Georgia, serif; color: rgba(200,162,74,.28); }
+  #avis .review-card p { font-size: 1rem; margin-bottom: 18px; }
+  #avis .review-card footer { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--navy-900); }
+  #avis .review-av { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy-900); color: #d7ae55; font-size: .78rem; letter-spacing: .04em; }
+  #avis .review-card footer small { display: block; font-weight: 500; font-size: .76rem; color: var(--ink-soft); }
+}
