@@ -1905,3 +1905,39 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   #faq .faq-item[open] summary::after { background: var(--navy-900); color: #d7ae55; box-shadow: none; }
   #faq .faq-item p { padding: 0 0 20px 46px; max-width: 64ch; color: var(--ink-soft); }
 }
+
+/* ===== Garanties intégrées au panneau des chiffres (PC) ===== */
+.stats-garanties { display: none; }
+@media (min-width: 900px) {
+  .trust-section { display: none; }
+  .stats-section { padding-top: 70px; }
+  .stats-garanties { grid-column: 1 / -1; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; list-style: none; margin: 0;
+    padding: 18px 30px; border-top: 1px solid rgba(215,174,85,.28); background: rgba(3,12,26,.35); }
+  .stats-garanties li { display: flex; align-items: center; gap: 9px; font-size: .86rem; font-weight: 600; color: rgba(255,255,255,.85); }
+  .stats-garanties svg { width: 17px; height: 17px; color: #d7ae55; flex: none; }
+}
+
+/* ===== Taxi femme : carte « Une conductrice pour vous » ===== */
+.conductrice-section { background: var(--paper-alt); padding: 0 0 64px; }
+.conductrice { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; align-items: start;
+  padding: 24px 22px; border-radius: 22px; background: linear-gradient(160deg, #fffdf7, #f6ecd6);
+  box-shadow: 0 16px 36px -22px rgba(11,31,58,.4), inset 0 0 0 1px rgba(200,162,74,.55), inset 0 0 0 6px #fffdf7, inset 0 0 0 7px rgba(200,162,74,.3); }
+.conductrice-ico { display: inline-flex; color: #b8903c; padding-right: 16px; border-right: 1px solid rgba(200,162,74,.45); }
+.conductrice-sur { margin: 0 0 4px; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-500); }
+.conductrice h2 { margin: 0 0 8px; font-size: 1.25rem; color: var(--navy-900); }
+.conductrice-txt p:last-child { margin: 0; font-size: .93rem; color: var(--ink-soft); line-height: 1.55; }
+.conductrice-actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; }
+.conductrice-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 22px; border-radius: 999px;
+  background: var(--navy-900); color: #fff; font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(215,174,85,.6); transition: transform .2s ease; }
+.conductrice-btn span { color: #d7ae55; transition: transform .2s ease; }
+.conductrice-btn:hover span { transform: translateX(4px); }
+.conductrice-tel { font-size: .86rem; font-weight: 600; color: var(--navy-800); text-decoration: underline; text-decoration-color: rgba(200,162,74,.7); text-underline-offset: 3px; }
+@media (min-width: 900px) {
+  .conductrice-section { padding-bottom: 88px; }
+  .conductrice { max-width: 1040px; margin: 0 auto; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 30px 36px; }
+  .conductrice-ico { padding-right: 26px; }
+  .conductrice-ico svg { width: 56px; height: 56px; }
+  .conductrice h2 { font-size: 1.45rem; }
+  .conductrice-actions { grid-column: auto; margin: 0; }
+  .conductrice-btn { width: auto; white-space: nowrap; }
+}
