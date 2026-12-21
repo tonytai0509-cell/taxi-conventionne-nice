@@ -546,13 +546,28 @@
   if (!fenetre || typeof fenetre.showModal !== "function") return;
   var cadre = fenetre.querySelector("iframe");
   var URL_CAREE = "https://caree.fr/r/ZZ9Q4U?embed=1";
+  // Préchargement : le formulaire Caree se charge en arrière-plan avant le clic (peu après
+  // l'ouverture de la page, ou dès le premier contact avec un bouton « Réserver »), pour
+  // qu'il soit déjà prêt quand la fenêtre s'ouvre.
+  function precharger() {
+    if (!cadre.getAttribute("src")) cadre.setAttribute("src", URL_CAREE);
+  }
   function ouvrir(e) {
     e.preventDefault();
-    if (!cadre.getAttribute("src")) cadre.setAttribute("src", URL_CAREE);
+    precharger();
     fenetre.showModal();
     document.body.classList.add("resa-ouverte");
   }
-  document.querySelectorAll("[data-ouvrir-resa]").forEach(function (a) { a.addEventListener("click", ouvrir); });
+  document.querySelectorAll("[data-ouvrir-resa]").forEach(function (a) {
+    a.addEventListener("click", ouvrir);
+    a.addEventListener("pointerdown", precharger, { passive: true });
+    a.addEventListener("touchstart", precharger, { passive: true });
+    a.addEventListener("mouseenter", precharger);
+    a.addEventListener("focus", precharger);
+  });
+  // Après le chargement de la page (pour ne pas la ralentir), le formulaire se prépare en fond.
+  if (document.readyState === "complete") setTimeout(precharger, 1500);
+  else window.addEventListener("load", function () { setTimeout(precharger, 1500); });
   fenetre.addEventListener("close", function () { document.body.classList.remove("resa-ouverte"); });
   fenetre.querySelector("[data-fermer-resa]").addEventListener("click", function () { fenetre.close(); });
   fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
