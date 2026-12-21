@@ -539,6 +539,27 @@
   }
 })();
 
+// « Enregistrer dans mes contacts » : sur Android, on ouvre directement la fiche « Nouveau contact »
+// du téléphone, déjà remplie (au lieu de télécharger un fichier). Si ça ne marche pas, le
+// navigateur retombe sur le fichier contact. Sur iPhone et ordinateur, le fichier .vcf suffit.
+(function () {
+  if (!/Android/i.test(navigator.userAgent)) return;
+  var vcf = location.origin + "/centrale-taxi-nice.vcf";
+  var intent = "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
+    "S.name=" + encodeURIComponent("Centrale Taxi Nice") + ";" +
+    "S.phone=" + encodeURIComponent("+33448472484") + ";" +
+    "i.phone_type=3;" +
+    "S.company=" + encodeURIComponent("Taxi conventionné CPAM 7j/7") + ";" +
+    "S.notes=" + encodeURIComponent("Réservation par téléphone ou sur taxi-conventionne06.fr") + ";" +
+    "S.browser_fallback_url=" + encodeURIComponent(vcf) + ";end";
+  document.addEventListener("click", function (e) {
+    var lien = e.target.closest && e.target.closest("[data-vcard]");
+    if (!lien) return;
+    e.preventDefault();
+    window.location.href = intent;
+  });
+})();
+
 // Réservation Caree (accueil) : la carte et le bouton « Réserver » ouvrent le formulaire Caree
 // dans une fenêtre aux couleurs du site. Sans <dialog> (vieux navigateurs), le lien ouvre Caree.
 (function () {
