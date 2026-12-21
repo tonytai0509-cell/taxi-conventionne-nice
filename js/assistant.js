@@ -87,19 +87,19 @@
     return null;
   }
 
-  // Petite mascotte : un galet de lumière dorée tout doux, qui flotte et cligne des yeux.
+  // Lémy, la petite assistante : une goutte de lumière dorée, qui flotte et cligne des yeux.
   function mascotte(cls) {
     var g = "iaG" + cls.length + Math.floor(Math.random() * 1e6);
     return '<span class="ia-perso ' + cls + '" aria-hidden="true">' +
       '<svg class="ia-visage" viewBox="0 0 40 40">' +
         '<defs><radialGradient id="' + g + '" cx="42%" cy="40%" r="62%">' +
           '<stop offset="0" stop-color="#fffdf4"/><stop offset=".35" stop-color="#fff0c4"/><stop offset=".75" stop-color="#ffcf8a"/><stop offset="1" stop-color="#f6a877"/></radialGradient></defs>' +
-        '<path class="ia-galet" d="M23.5 4.5C29.5 4.2 36.6 13.4 37.2 21.8 37.8 30.6 30.8 36.6 20.6 36.8 10.6 37 3.2 31.4 3.6 23.6 4 15.8 16.2 4.9 23.5 4.5Z" fill="url(#' + g + ')"/>' +
-        '<path d="M13.6 16.9q1.5-1.3 3 -.2M24 16.7q1.5-1.1 3 .2" fill="none" stroke="#3a2614" stroke-width=".75" stroke-linecap="round"/>' +
-        '<g class="ia-yeux"><ellipse cx="15.3" cy="21" rx="1.25" ry="1.75" fill="#24170c"/><ellipse cx="25.5" cy="21" rx="1.25" ry="1.75" fill="#24170c"/>' +
-        '<circle cx="15.7" cy="20.4" r=".42" fill="#fff"/><circle cx="25.9" cy="20.4" r=".42" fill="#fff"/></g>' +
-        '<ellipse cx="12.4" cy="24.6" rx="2" ry="1.05" fill="#ff9a7a" opacity=".3"/><ellipse cx="28.4" cy="24.6" rx="2" ry="1.05" fill="#ff9a7a" opacity=".3"/>' +
-        '<path d="M18.2 24.4q2.2 1.9 4.4 0" fill="none" stroke="#24170c" stroke-width="1.05" stroke-linecap="round"/>' +
+        '<path class="ia-galet" d="M20.5 3.5C24 8 35.5 17 35.5 25.2 35.5 32.4 29 37 20.5 37 12 37 5.5 32.4 5.5 25.2 5.5 17 17 8 20.5 3.5Z" fill="url(#' + g + ')"/>' +
+        '<g class="ia-yeux"><ellipse cx="16" cy="22" rx="1.5" ry="2.1" fill="#24170c"/><ellipse cx="25" cy="22" rx="1.5" ry="2.1" fill="#24170c"/>' +
+        '<circle cx="16.45" cy="21.3" r=".55" fill="#fff"/><circle cx="25.45" cy="21.3" r=".55" fill="#fff"/><circle cx="15.6" cy="22.8" r=".25" fill="#fff"/><circle cx="24.6" cy="22.8" r=".25" fill="#fff"/>' +
+        '<path d="M14.6 20.6l-1.1-.9M15.1 20l-.7-1.1M26.4 20.6l1.1-.9M25.9 20l.7-1.1" stroke="#24170c" stroke-width=".55" stroke-linecap="round"/></g>' +
+        '<ellipse cx="12" cy="25.6" rx="2.3" ry="1.2" fill="#ff8f8f" opacity=".45"/><ellipse cx="28.8" cy="25.6" rx="2.3" ry="1.2" fill="#ff8f8f" opacity=".45"/>' +
+        '<path d="M18.6 25.6q1.9 1.6 3.8 0" fill="none" stroke="#24170c" stroke-width="1" stroke-linecap="round"/>' +
       '</svg></span>';
   }
   var ICO_TEL = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" fill="currentColor"/></svg>';
@@ -108,13 +108,13 @@
   var racine = document.createElement("div");
   racine.id = "iaAssistant";
   racine.innerHTML =
-    '<button type="button" class="ia-bulle" aria-haspopup="dialog" aria-controls="iaFenetre" aria-label="Une question ? Ouvrir l\'assistant">' +
+    '<button type="button" class="ia-bulle" aria-haspopup="dialog" aria-controls="iaFenetre" aria-label="Une question ? Ouvrir Lémy, l\'assistante">' +
       '<span class="ia-etiq" aria-hidden="true">Une question ?</span><span class="ia-rond">' + mascotte("ia-perso-bulle") + '<span class="ia-ombre"></span></span></button>' +
     '<div class="ia-fond" hidden></div>' +
     '<section class="ia-fen" id="iaFenetre" role="dialog" aria-modal="false" aria-labelledby="iaTitre" hidden>' +
       '<div class="ia-tete"><span class="ia-av">' + mascotte("ia-perso-tete") + '</span>' +
-        '<span><b id="iaTitre">Assistant de la centrale</b><small>Répond instantanément</small></span>' +
-        '<button type="button" class="ia-x" aria-label="Fermer l\'assistant">✕</button></div>' +
+        '<span><b id="iaTitre">Lémy, l\'assistante de la centrale</b><small>Répond instantanément</small></span>' +
+        '<button type="button" class="ia-x" aria-label="Fermer l\'assistante">✕</button></div>' +
       '<p class="ia-avert">N\'écrivez ni votre nom ni d\'informations médicales. En cas d\'urgence, appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</p>' +
       '<div class="ia-fil" aria-live="polite"></div>' +
       '<form class="ia-saisie" autocomplete="off">' +
@@ -197,7 +197,7 @@
     bulle.setAttribute("aria-expanded", "true");
     if (!demarre) {
       demarre = true;
-      message("bot", "Bonjour 👋 Je réponds à vos questions sur le taxi conventionné. Choisissez une question ou écrivez la vôtre.");
+      message("bot", "Bonjour 👋 Je suis Lémy ! Je réponds à vos questions sur le taxi conventionné. Choisissez une question ou écrivez la vôtre.");
       puces(["rembourse", "documents", "vsl", "zone", "reguliers", "reserver", "horaires", "conductrice"]);
     }
     if (window.matchMedia("(min-width: 900px)").matches) champ.focus();
