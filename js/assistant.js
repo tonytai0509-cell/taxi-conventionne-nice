@@ -17,7 +17,21 @@
     reserver: "Comment réserver ?",
     horaires: "Quels sont vos horaires ?",
     conductrice: "Taxi avec une conductrice",
-    tarif: "Combien ça coûte ?"
+    tarif: "Combien ça coûte ?",
+    delai: "Combien de temps à l'avance réserver ?",
+    annuler: "Annuler ou modifier ma course",
+    hospitalisation: "Entrée ou sortie d'hôpital",
+    distance: "Trajet longue distance",
+    chauffeurs: "Qui sont vos chauffeurs ?",
+    accompagnant: "Un proche peut-il m'accompagner ?",
+    fauteuil: "Je suis en fauteuil roulant",
+    attente: "Le chauffeur m'attend pendant les soins ?",
+    paiement: "Comment payer ?",
+    nonmedical: "Faites-vous des courses non médicales ?",
+    aeroport: "Aéroport ou gare ?",
+    facture: "Facture pour ma mutuelle",
+    enfant: "Siège enfant",
+    plus: "Autres questions…"
   };
 
   var R = {
@@ -56,7 +70,60 @@
     },
     tarif: {
       t: "Le prix d'une course en taxi conventionné suit les tarifs fixés par la convention avec l'Assurance Maladie. Selon votre prise en charge, tout ou partie est remboursé, et le <b>tiers payant</b> peut vous éviter d'avancer les frais.<br><br>Pour une estimation de votre trajet, appelez la centrale.",
-      suite: ["rembourse", "documents"]
+      suite: ["rembourse", "paiement", "documents"]
+    },
+    delai: {
+      t: "Idéalement la <b>veille</b>, ou quelques jours avant pour un rendez-vous fixe ou des séances régulières. Pour un trajet le jour même, appelez la centrale : on fait le maximum pour vous trouver un taxi.",
+      suite: ["reserver", "annuler", "horaires"]
+    },
+    annuler: {
+      t: "Prévenez la centrale <b>le plus tôt possible</b>, par téléphone ou WhatsApp. Une course annulée à l'avance, c'est une place libérée pour un autre patient.",
+      suite: ["delai", "reserver"],
+      wa: true
+    },
+    hospitalisation: {
+      t: "Oui, nous organisons l'<b>entrée à l'hôpital</b> comme le <b>retour à domicile</b> après une hospitalisation, sur prescription médicale de transport. Appelez la centrale avec la date et l'heure prévues.",
+      suite: ["documents", "rembourse", "accompagnant"]
+    },
+    distance: {
+      t: "Oui, nous faisons aussi les longs trajets. Pour une prise en charge <b>au-delà de 150 km</b>, il faut en général un <b>accord préalable</b> de l'Assurance Maladie : pensez à le demander avant le départ.",
+      suite: ["documents", "aeroport", "tarif"]
+    },
+    chauffeurs: {
+      t: "Nous travaillons avec un réseau de <b>plus de 250 taxis agréés et conventionnés</b>, conduits par des chauffeurs professionnels habitués aux trajets vers les hôpitaux et centres de soins.",
+      suite: ["conductrice", "reserver"]
+    },
+    accompagnant: {
+      t: "Oui, un proche peut vous accompagner. Pensez simplement à le <b>préciser lors de la réservation</b>.",
+      suite: ["fauteuil", "reserver"]
+    },
+    fauteuil: {
+      t: "Oui, à condition que votre fauteuil <b>se plie facilement et rapidement</b> et que vous puissiez voyager assis. Si votre état nécessite un transport allongé ou en fauteuil non pliable, c'est une ambulance ou un véhicule adapté qu'il vous faut : parlez-en à votre médecin.",
+      suite: ["vsl", "accompagnant"]
+    },
+    attente: {
+      t: "Le chauffeur ne reste pas sur place pendant vos soins. Mais dès que vous appelez à la fin de votre rendez-vous, on fait le maximum pour être là <b>dans les 10 à 15 minutes</b>.",
+      suite: ["reguliers", "reserver"]
+    },
+    paiement: {
+      t: "Vous pouvez régler par <b>carte bancaire</b> ou en <b>espèces</b>. Avec le <b>tiers payant</b>, la part prise en charge par l'Assurance Maladie est réglée directement : vous n'avancez pas ces frais.",
+      suite: ["facture", "rembourse"]
+    },
+    nonmedical: {
+      t: "Oui, carrément ! Hôtels, entreprises, particuliers : nous faisons aussi <b>toutes les courses de taxi</b>, pas seulement les transports médicaux.",
+      suite: ["aeroport", "reserver"]
+    },
+    aeroport: {
+      t: "Aéroport, gare, port, montagne… <b>Du moment que ça roule, on y va !</b> 🚕 Seule exception : pas de courses vers ou depuis Monaco.",
+      suite: ["nonmedical", "reserver", "delai"]
+    },
+    facture: {
+      t: "Bien sûr. Nous remettons des <b>factures spéciales taxi conventionné</b>, conformes aux exigences de la CPAM, que vous pouvez aussi transmettre à votre mutuelle.",
+      suite: ["paiement", "rembourse"]
+    },
+    enfant: {
+      t: "Nous n'avons pas de siège enfant dans tous les véhicules. Dans un taxi, le Code de la route <b>n'impose pas</b> de siège auto pour les enfants. Si vous préférez, vous pouvez apporter le vôtre ou le demander lors de la réservation.",
+      suite: ["accompagnant", "reserver"]
     }
   };
 
@@ -64,18 +131,33 @@
   // Mots-clés et synonymes (sans accents, en minuscules) pour la case « Écrivez votre question ».
   // Les expressions de plusieurs mots sont cherchées telles quelles ; les mots seuls tolèrent
   // les fautes de frappe (1 lettre d'écart à partir de 6 lettres, 2 à partir de 8).
+  // Un mot précédé de « = » doit être écrit exactement.
   var MOTS = [
     ["urgence", ["urgence", "urgent", "urgente", "malaise", "douleur", "douleurs", "respire", "respirer", "respiration", "samu", "pompier", "pompiers", "accident", "saigne", "saignement", "inconscient", "evanoui", "evanouie", "avc", "crise cardiaque", "mal a la poitrine", "je meurs", "au secours"]],
-    ["conductrice", ["femme", "conductrice", "chauffeuse", "chauffeur femme", "une dame", "feminin", "feminine"]],
+    ["conductrice", ["femme", "conductrice", "=chauffeuse", "=chauffeuses", "chauffeur femme", "une dame", "feminin", "feminine"]],
+    ["accompagnant", ["accompagn", "accompagne", "accompagner", "accompagnateur", "accompagnatrice", "accompagnant", "proche", "aidant", "avec moi", "venir avec", "vient avec", "venir aussi"]],
+    ["fauteuil", ["fauteuil", "roulant", "handicap", "handicape", "handicapee", "pmr", "mobilite reduite", "deambulateur", "canne anglaise", "bequille", "bequilles", "marcher", "plier", "pliable"]],
+    ["enfant", ["siege", "siege auto", "rehausseur", "bebe", "enfant", "enfants", "poussette", "cosy", "nourrisson"]],
+    ["attente", ["attend", "attendre", "attente", "patienter", "reste sur place", "rester sur place", "pendant les soins", "pendant ma seance", "revenir me chercher", "le retour"]],
+    ["delai", ["a l avance", "combien de temps avant", "combien de temps a l avance", "delai", "la veille", "le jour meme", "aujourd hui", "tout de suite", "maintenant", "demain", "dernier moment", "derniere minute"]],
     ["vsl", ["vsl", "ambulance", "ambulancier", "vehicule sanitaire", "sanitaire", "allonge", "allongee", "brancard"]],
     ["rembourse", ["rembours", "rembourse", "remboursement", "pris en charge", "prise en charge", "cpam", "secu", "securite sociale", "assurance maladie", "ald", "100", "conventionne", "conventionnee", "caisse", "ameli", "longue maladie"]],
-    ["tarif", ["prix", "tarif", "tarifs", "combien", "cout", "coute", "couter", "payer", "paye", "paie", "avance", "avancer", "tiers payant", "cher", "facture", "gratuit", "gratuite", "euro", "euros", "argent", "devis", "estimation", "rien a payer", "ca coute"]],
-    ["documents", ["document", "documents", "papier", "papiers", "prescription", "prescrire", "prescrit", "ordonnance", "bon de transport", "bons de transport", "vitale", "accord prealable", "entente prealable", "cerfa", "mutuelle", "attestation", "formulaire", "justificatif", "amener", "apporter", "fournir", "quoi prendre", "papier du medecin", "mot du medecin"]],
-    ["reguliers", ["dialyse", "dialise", "dializ", "dialyses", "dialyse", "hemodialyse", "chimio", "chimiotherapie", "radio", "radiotherapie", "rayons", "seance", "seances", "regulier", "reguliers", "reguliere", "serie", "cure", "cures", "chaque semaine", "plusieurs fois", "tous les jours", "recurrent", "kine", "kinesitherapie", "reeducation", "traitement", "protontherapie"]],
+    ["paiement", ["paiement", "payer", "paye", "paie", "regler", "reglement", "carte bancaire", "carte bleue", "cb", "espece", "especes", "liquide", "cash", "cheque", "cheques", "sans contact", "moyen de paiement"]],
+    ["facture", ["facture", "factures", "attestation", "justificatif", "recu", "mutuelle", "note de taxi"]],
+    ["tarif", ["prix", "tarif", "tarifs", "combien", "cout", "coute", "couter", "avance", "avancer", "tiers payant", "cher", "gratuit", "gratuite", "euro", "euros", "argent", "devis", "estimation", "rien a payer", "ca coute"]],
+    ["documents", ["document", "documents", "papier", "papiers", "prescription", "prescrire", "prescrit", "ordonnance", "bon de transport", "bons de transport", "vitale", "accord prealable", "entente prealable", "cerfa", "formulaire", "amener", "apporter", "fournir", "quoi prendre", "papier du medecin", "mot du medecin"]],
+    ["hospitalisation", ["sors de l hopital", "sortir de l hopital", "sors de clinique", "hospitalisation", "hospitalise", "hospitalisee", "sortie d hopital", "sortie de l hopital", "entree a l hopital", "sortie de clinique", "retour a domicile", "rentrer chez moi", "opere", "operee", "operation", "intervention", "chirurgie"]],
+    ["reguliers", ["dialyse", "dialise", "dializ", "dialyses", "hemodialyse", "chimio", "chimiotherapie", "radio", "radiotherapie", "rayons", "seance", "seances", "regulier", "reguliers", "reguliere", "serie", "cure", "cures", "chaque semaine", "plusieurs fois", "tous les jours", "recurrent", "kine", "kinesitherapie", "reeducation", "traitement", "protontherapie"]],
+    ["annuler", ["annuler", "annulation", "annule", "modifier", "modification", "changer", "decaler", "reporter", "empechement", "empeche"]],
+    ["distance", ["longue distance", "long trajet", "loin", "km", "kilometre", "kilometres", "marseille", "lyon", "paris", "toulon", "montpellier", "italie", "autre region", "autre departement"]],
+    ["aeroport", ["aeroport", "gare", "port", "train", "avion", "vol", "tgv", "terminal", "croisiere", "bateau"]],
+    ["nonmedical", ["non medical", "non medicale", "non medicales", "pas medical", "hotel", "hotels", "entreprise", "entreprises", "societe", "touriste", "touristes", "soiree", "restaurant", "mariage", "loisir", "course classique", "taxi normal", "taxi classique", "particulier"]],
     ["horaires", ["horaire", "horaires", "heure", "heures", "nuit", "dimanche", "samedi", "week", "weekend", "ferie", "feries", "ouvert", "ouverte", "dispo", "disponible", "disponibilite", "matin", "soir", "7j", "tard", "tot", "noel", "toute la journee", "24h"]],
-    ["zone", ["ville", "villes", "zone", "secteur", "hopital", "hopitaux", "clinique", "cliniques", "pasteur", "archet", "lacassagne", "saint george", "st george", "sources", "cannes", "antibes", "grasse", "menton", "cagnes", "saint laurent", "st laurent", "slv", "aeroport", "gare", "monaco", "var", "nice", "cimiez", "alpes maritimes", "vence", "villefranche", "beaulieu", "cannet", "mandelieu", "carros", "loin", "jusqu"]],
-    ["reserver", ["reserv", "reserver", "reservation", "commander", "rendez vous", "rdv", "appeler", "appel", "telephone", "numero", "whatsapp", "contact", "contacter", "joindre", "course", "prendre un taxi", "besoin d un taxi", "venir me chercher", "me chercher", "annuler", "modifier"]]
+    ["zone", ["ville", "villes", "zone", "secteur", "hopital", "hopitaux", "clinique", "cliniques", "pasteur", "archet", "lacassagne", "saint george", "st george", "sources", "cannes", "antibes", "grasse", "menton", "cagnes", "saint laurent", "st laurent", "slv", "monaco", "var", "nice", "cimiez", "alpes maritimes", "vence", "villefranche", "beaulieu", "cannet", "mandelieu", "carros", "jusqu"]],
+    ["chauffeurs", ["chauffeur", "chauffeurs", "conducteur", "conducteurs", "qui conduit", "professionnel", "professionnels", "serieux", "agree", "agrees", "confiance"]],
+    ["reserver", ["reserv", "reserver", "reservation", "commander", "rendez vous", "rdv", "appeler", "appel", "telephone", "numero", "whatsapp", "contact", "contacter", "joindre", "course", "prendre un taxi", "besoin d un taxi", "venir me chercher", "me chercher"]]
   ];
+
 
   function sansAccents(s) {
     return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -95,12 +177,13 @@
     return d[a.length][b.length];
   }
   function motProche(mot, cle) {
+    if (cle.charAt(0) === "=") return mot === cle.slice(1);
     if (mot === cle) return true;
     if (cle.length >= 4 && mot.indexOf(cle) === 0) return true;
     var tol = cle.length >= 8 ? 2 : cle.length >= 6 ? 1 : 0;
     if (!tol || mot.length < 5) return false;
     if (Math.abs(mot.length - cle.length) <= tol && ecart(mot, cle) <= tol) return true;
-    if (mot.length > cle.length && ecart(mot.slice(0, cle.length), cle) <= tol) return true;
+    if (cle.length >= 8 && mot.length > cle.length && ecart(mot.slice(0, cle.length), cle) <= tol) return true;
     return false;
   }
   function trouver(texte) {
@@ -109,9 +192,14 @@
     var meilleur = null, score = 0;
     for (var i = 0; i < MOTS.length; i++) {
       var n = 0;
+      var vus = {};
       MOTS[i][1].forEach(function (cle) {
-        if (cle.indexOf(" ") !== -1) { if (t.indexOf(" " + cle + " ") !== -1 || t.indexOf(" " + cle) !== -1 && cle.length > 8) n++; return; }
-        for (var k = 0; k < mots.length; k++) { if (motProche(mots[k], cle)) { n++; return; } }
+        if (cle.indexOf(" ") !== -1) {
+          if (!vus[cle] && (t.indexOf(" " + cle + " ") !== -1 || (cle.length > 8 && t.indexOf(" " + cle) !== -1))) { vus[cle] = 1; n++; }
+          return;
+        }
+        // Chaque mot de la question ne compte qu'une fois par sujet.
+        for (var k = 0; k < mots.length; k++) { if (!vus[k] && motProche(mots[k], cle)) { vus[k] = 1; n++; return; } }
       });
       if (i === 0 && n) return "urgence";
       if (n > score) { score = n; meilleur = MOTS[i][0]; }
@@ -177,6 +265,8 @@
     return m;
   }
 
+  var AUTRES = ["delai", "annuler", "attente", "accompagnant", "fauteuil", "hospitalisation", "distance", "aeroport", "paiement", "facture", "tarif", "nonmedical", "chauffeurs", "enfant"];
+
   function puces(ids) {
     var w = document.createElement("div");
     w.className = "ia-puces";
@@ -184,7 +274,15 @@
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = Q[id];
-      b.addEventListener("click", function () { demander(id, Q[id]); });
+      b.addEventListener("click", function () {
+        if (id === "plus") {
+          fil.querySelectorAll(".ia-puces").forEach(function (p) { p.remove(); });
+          message("bot", "Voici d'autres questions qu'on me pose souvent :");
+          puces(AUTRES);
+          return;
+        }
+        demander(id, Q[id]);
+      });
       w.appendChild(b);
     });
     fil.appendChild(w);
@@ -208,7 +306,7 @@
       }
       if (!id) {
         message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions(false));
-        puces(["rembourse", "documents", "zone"]);
+        puces(["rembourse", "documents", "zone", "plus"]);
         return;
       }
       var r = R[id];
@@ -231,7 +329,7 @@
     if (!demarre) {
       demarre = true;
       message("bot", "Bonjour 👋 Je suis Lémy ! Je réponds à vos questions sur le taxi conventionné. Choisissez une question ou écrivez la vôtre.");
-      puces(["rembourse", "documents", "vsl", "zone", "reguliers", "reserver", "horaires", "conductrice"]);
+      puces(["rembourse", "documents", "vsl", "zone", "reguliers", "reserver", "horaires", "conductrice", "plus"]);
     }
     if (window.matchMedia("(min-width: 900px)").matches) champ.focus();
   }
