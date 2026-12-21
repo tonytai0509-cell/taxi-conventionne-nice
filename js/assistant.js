@@ -360,9 +360,10 @@
     bas();
   }
 
-  function actions() {
+  function actions(contact) {
     var html = '<div class="ia-actions"><a class="a1" href="tel:' + TEL + '">' + ICO_TEL + ' Appeler la centrale</a>' +
       '<a class="a2 ia-resa" href="' + CAREE + '" target="_blank" rel="noopener">Réserver en ligne</a>';
+    if (contact) html += '<a class="a2" href="centrale-taxi-nice.vcf" data-vcard>Enregistrer le numéro</a>';
     return html + "</div>";
   }
 
@@ -377,13 +378,13 @@
         return;
       }
       if (!id) {
-        message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions());
+        message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions(true));
         puces(["rembourse", "documents", "zone", "plus"]);
         caler();
         return;
       }
       var r = R[id];
-      message("bot", r.t + actions());
+      message("bot", r.t + actions(id === "reserver" || id === "horaires"));
       puces(r.suite);
       caler();
     }, 450);

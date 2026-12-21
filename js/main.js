@@ -568,7 +568,27 @@
   // Après le chargement de la page (pour ne pas la ralentir), le formulaire se prépare en fond.
   if (document.readyState === "complete") setTimeout(precharger, 1500);
   else window.addEventListener("load", function () { setTimeout(precharger, 1500); });
-  fenetre.addEventListener("close", function () { document.body.classList.remove("resa-ouverte"); });
+  fenetre.addEventListener("close", function () {
+    document.body.classList.remove("resa-ouverte");
+    proposerContact();
+  });
+  // Après la réservation : une petite carte propose d'enregistrer la centrale dans les contacts
+  // (une fois par visite). Le fichier contact s'ouvre directement dans le carnet du téléphone.
+  function proposerContact() {
+    try { if (sessionStorage.getItem("vcard-proposee")) return; sessionStorage.setItem("vcard-proposee", "1"); } catch (e) {}
+    var t = document.createElement("div");
+    t.className = "toast-vcard";
+    t.setAttribute("role", "status");
+    t.innerHTML = '<span class="toast-vcard-txt"><b>Gardez notre numéro</b>Enregistrez la centrale dans vos contacts pour vos prochains trajets.</span>' +
+      '<a class="toast-vcard-btn" href="centrale-taxi-nice.vcf" data-vcard>Enregistrer</a>' +
+      '<button type="button" class="toast-vcard-x" aria-label="Fermer">✕</button>';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add("visible"); });
+    function retirer() { t.classList.remove("visible"); setTimeout(function () { t.remove(); }, 400); }
+    t.querySelector(".toast-vcard-x").addEventListener("click", retirer);
+    t.querySelector(".toast-vcard-btn").addEventListener("click", function () { setTimeout(retirer, 300); });
+    setTimeout(retirer, 15000);
+  }
   fenetre.querySelector("[data-fermer-resa]").addEventListener("click", function () { fenetre.close(); });
   fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
 })();

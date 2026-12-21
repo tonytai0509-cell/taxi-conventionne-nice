@@ -2110,3 +2110,20 @@ body.ia-ouvert .ia-doigt, body.resa-ouverte .ia-doigt { display: none !important
 .ia-saisie { padding: 10px 12px 6px; }
 .ia-saisie input { background: #fff; box-shadow: inset 0 0 0 1px #d7ae55; }
 .ia-saisie input:focus { outline: none; box-shadow: inset 0 0 0 1.5px #c8a24a, 0 0 0 3px rgba(215,174,85,.2); }
+
+/* ===== Enregistrer la centrale dans les contacts ===== */
+.ct-vcard { display: flex; align-items: center; justify-content: center; gap: 10px; width: max-content; max-width: 100%; margin: 18px auto 0; padding: 11px 20px;
+  border-radius: 999px; background: #fff; color: var(--navy-900); font-weight: 700; font-size: .92rem; text-decoration: none;
+  box-shadow: 0 8px 20px -14px rgba(7,26,51,.5), inset 0 0 0 1px #d7ae55; transition: transform .2s ease; }
+.ct-vcard svg { color: #c8a24a; flex: none; }
+.ct-vcard:hover { transform: translateY(-2px); }
+.toast-vcard { position: fixed; left: 12px; right: 12px; bottom: calc(166px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; align-items: center; gap: 12px;
+  max-width: 460px; margin: 0 auto; padding: 12px 12px 12px 16px; border-radius: 18px; background: #0b1f3a; color: #fff;
+  box-shadow: 0 20px 40px -18px rgba(7,26,51,.7), inset 0 0 0 1px rgba(215,174,85,.5);
+  opacity: 0; transform: translateY(20px); transition: opacity .35s ease, transform .35s ease; }
+.toast-vcard.visible { opacity: 1; transform: none; }
+.toast-vcard-txt { flex: 1; font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,.8); }
+.toast-vcard-txt b { display: block; font-size: 14px; color: #f5dc94; margin-bottom: 2px; }
+.toast-vcard-btn { flex: none; padding: 10px 14px; border-radius: 999px; background: linear-gradient(180deg, #f0d48a, #c8a24a); color: #0b1f3a; font-weight: 800; font-size: 13px; text-decoration: none; }
+.toast-vcard-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+@media (min-width: 901px) { .toast-vcard { bottom: 28px; left: 28px; right: auto; margin: 0; } }
