@@ -1939,7 +1939,8 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
   padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
   opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
 #iaAssistant.ia-visible .ia-bulle { opacity: 1; transform: none; pointer-events: auto; }
-body.tel-en-vue .ia-bulle, body.resa-ouverte .ia-bulle, body.saisie-adresse .ia-bulle { opacity: 0 !important; pointer-events: none !important; }
+body.resa-ouverte .ia-bulle, body.saisie-adresse .ia-bulle { opacity: 0 !important; pointer-events: none !important; }
+@media (max-width: 900px) { body.tel-en-vue .ia-bulle { opacity: 0 !important; pointer-events: none !important; } }
 .ia-bulle:focus:not(:focus-visible) { outline: none; }
 .ia-etiq { display: none; background: #fff; color: var(--navy-900); font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;
   box-shadow: 0 8px 22px -10px rgba(7,26,51,.45), inset 0 0 0 1px rgba(200,162,74,.5); }
@@ -2034,3 +2035,58 @@ body.ia-ouvert .ia-bulle { opacity: 0 !important; pointer-events: none !importan
 .ia-perso-mini { --t: 24px; }
 .ia-puces:not(.ia-grille) { padding-left: 30px; }
 @media (max-width: 340px) { .ia-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Lémy : expressions et petites animations ===== */
+.ia-f-joie, .ia-f-dodo, .ia-f-clin, .ia-sourcils, .ia-b-rire, .ia-b-o, .ia-b-dodo, .ia-bonnet, .ia-matin { display: none; }
+.ia-perso[data-e="joie"] .ia-f-normal, .ia-perso[data-e="joie"] .ia-b-sourire { display: none; }
+.ia-perso[data-e="joie"] .ia-f-joie, .ia-perso[data-e="joie"] .ia-b-rire { display: inline; }
+.ia-perso[data-e="dodo"] .ia-f-normal, .ia-perso[data-e="dodo"] .ia-b-sourire { display: none; }
+.ia-perso[data-e="dodo"] .ia-f-dodo, .ia-perso[data-e="dodo"] .ia-b-dodo { display: inline; }
+.ia-perso[data-e="clin"] .ia-f-normal { display: none; }
+.ia-perso[data-e="clin"] .ia-f-clin { display: inline; }
+.ia-perso[data-e="inquiet"] .ia-sourcils, .ia-perso[data-e="inquiet"] .ia-b-o { display: inline; }
+.ia-perso[data-e="inquiet"] .ia-b-sourire { display: none; }
+.ia-perso[data-e="surpris"] .ia-b-o { display: inline; }
+.ia-perso[data-e="surpris"] .ia-b-sourire { display: none; }
+.ia-perso[data-e="surpris"] .ia-f-normal { transform: scale(1.18); animation: none; }
+.ia-f-normal { transition: transform .35s ease; }
+.ia-perso[data-e="pense"] .ia-f-normal { transform: translate(1px, -1.4px); animation: none; }
+.ia-perso[data-e="regard"] .ia-f-normal { transform: translate(-1.6px, -.8px); animation: none; }
+#iaAssistant.ia-nuit .ia-bonnet, #iaAssistant.ia-matin-on .ia-matin { display: inline; }
+.ia-matin path { transform-box: fill-box; transform-origin: center; animation: iaScintille 1.8s ease-in-out infinite; }
+.ia-matin path + path { animation-delay: .6s; }
+@keyframes iaScintille { 0%, 100% { opacity: .3; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+#iaAssistant.ia-nuit .ia-perso-bulle .ia-visage { filter: drop-shadow(0 0 10px rgba(255, 200, 120, .95)) drop-shadow(0 2px 6px rgba(236, 140, 90, .35)); }
+
+/* Petite phrase au-dessus de Lémy */
+.ia-dit { position: absolute; right: 4px; bottom: calc(100% + 6px); max-width: 220px; padding: 9px 13px; border-radius: 16px 16px 4px 16px;
+  background: #fff; color: var(--navy-900); font-weight: 600; font-size: 13px; line-height: 1.35; text-align: left; white-space: normal; width: max-content;
+  box-shadow: 0 10px 24px -12px rgba(7,26,51,.5), inset 0 0 0 1px rgba(200,162,74,.55);
+  opacity: 0; transform: translateY(6px) scale(.9); transform-origin: 90% 100%; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+#iaAssistant.ia-parle .ia-dit { opacity: 1; transform: none; }
+#iaAssistant.ia-parle .ia-etiq { visibility: hidden; }
+
+/* Pop d'arrivée, saut quand on la touche, sursaut au réveil */
+.ia-perso-bulle.ia-pop { animation: iaPop .7s cubic-bezier(.3,1.6,.5,1), iaFlotte 3.8s ease-in-out .7s infinite; }
+.ia-perso-bulle.ia-saute { animation: iaSaute .45s cubic-bezier(.3,1.5,.5,1), iaFlotte 3.8s ease-in-out .45s infinite; }
+.ia-perso-bulle.ia-sursaut { animation: iaSursaut .5s ease-out, iaFlotte 3.8s ease-in-out .5s infinite; }
+@keyframes iaPop { 0% { transform: scale(.2) translateY(20px); } 60% { transform: scale(1.15) translateY(-6px); } 100% { transform: scale(1); } }
+@keyframes iaSaute { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-14px) scale(1.08, .94); } 70% { transform: translateY(0) scale(1.06, .94); } 100% { transform: none; } }
+@keyframes iaSursaut { 0% { transform: translateY(0); } 30% { transform: translateY(-12px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } 100% { transform: none; } }
+.ia-etincelle { position: absolute; left: 50%; top: 45%; width: 7px; height: 7px; pointer-events: none;
+  background: radial-gradient(circle, #fff6d6 0 30%, #f2c14e 31% 60%, transparent 62%); border-radius: 50%; }
+
+/* La sieste */
+#iaAssistant.ia-dort .ia-perso-bulle { animation: iaRespireDodo 3.2s ease-in-out infinite; }
+@keyframes iaRespireDodo { 0%, 100% { transform: translateY(2px) rotate(-6deg) scale(1, .97); } 50% { transform: translateY(3px) rotate(-6deg) scale(1.02, 1); } }
+.ia-zz { position: absolute; right: 2px; top: -6px; display: none; pointer-events: none; }
+#iaAssistant.ia-dort .ia-zz { display: block; }
+.ia-zz i { position: absolute; right: 0; top: 0; font: italic 700 17px Georgia, serif; color: #1b3a66; text-shadow: 0 0 4px #fff, 0 0 8px #fff; opacity: 0; animation: iaZ 2.4s ease-in infinite; }
+.ia-zz i:nth-child(2) { animation-delay: .8s; font-size: 14px; }
+.ia-zz i:nth-child(3) { animation-delay: 1.6s; font-size: 11px; }
+@keyframes iaZ { 0% { opacity: 0; transform: translate(0, 6px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -22px); } }
+#iaAssistant.ia-dort .ia-etiq { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .ia-perso-bulle.ia-pop, .ia-perso-bulle.ia-saute, .ia-perso-bulle.ia-sursaut, #iaAssistant.ia-dort .ia-perso-bulle, .ia-zz i, .ia-matin path { animation: none; }
+  .ia-zz i { opacity: 1; }
+}

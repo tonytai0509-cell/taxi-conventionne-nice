@@ -209,16 +209,35 @@
   // Lémy, la petite assistante : une goutte de lumière dorée, qui flotte et cligne des yeux.
   function mascotte(cls) {
     var g = "iaG" + cls.length + Math.floor(Math.random() * 1e6);
+    var N = "#24170c";
     return '<span class="ia-perso ' + cls + '" aria-hidden="true">' +
       '<svg class="ia-visage" viewBox="0 0 40 40">' +
         '<defs><radialGradient id="' + g + '" cx="42%" cy="40%" r="62%">' +
           '<stop offset="0" stop-color="#fffdf4"/><stop offset=".35" stop-color="#fff0c4"/><stop offset=".75" stop-color="#ffcf8a"/><stop offset="1" stop-color="#f6a877"/></radialGradient></defs>' +
         '<path class="ia-galet" d="M20.5 3.5C24 8 35.5 17 35.5 25.2 35.5 32.4 29 37 20.5 37 12 37 5.5 32.4 5.5 25.2 5.5 17 17 8 20.5 3.5Z" fill="url(#' + g + ')"/>' +
-        '<g class="ia-yeux"><ellipse cx="16" cy="22" rx="1.5" ry="2.1" fill="#24170c"/><ellipse cx="25" cy="22" rx="1.5" ry="2.1" fill="#24170c"/>' +
+        // Yeux ouverts (avec cils)
+        '<g class="ia-yeux ia-f-normal"><ellipse cx="16" cy="22" rx="1.5" ry="2.1" fill="' + N + '"/><ellipse cx="25" cy="22" rx="1.5" ry="2.1" fill="' + N + '"/>' +
         '<circle cx="16.45" cy="21.3" r=".55" fill="#fff"/><circle cx="25.45" cy="21.3" r=".55" fill="#fff"/><circle cx="15.6" cy="22.8" r=".25" fill="#fff"/><circle cx="24.6" cy="22.8" r=".25" fill="#fff"/>' +
-        '<path d="M14.6 20.6l-1.1-.9M15.1 20l-.7-1.1M26.4 20.6l1.1-.9M25.9 20l.7-1.1" stroke="#24170c" stroke-width=".55" stroke-linecap="round"/></g>' +
+        '<path d="M14.6 20.6l-1.1-.9M15.1 20l-.7-1.1M26.4 20.6l1.1-.9M25.9 20l.7-1.1" stroke="' + N + '" stroke-width=".55" stroke-linecap="round"/></g>' +
+        // Yeux plissés de joie, yeux qui dorment, clin d'œil
+        '<path class="ia-f-joie" d="M14.2 22.8q1.8-2.4 3.6 0M23.2 22.8q1.8-2.4 3.6 0" fill="none" stroke="' + N + '" stroke-width="1" stroke-linecap="round"/>' +
+        '<path class="ia-f-dodo" d="M14.2 22q1.8 1.5 3.6 0M23.2 22q1.8 1.5 3.6 0" fill="none" stroke="' + N + '" stroke-width="1" stroke-linecap="round"/>' +
+        '<g class="ia-f-clin"><ellipse cx="16" cy="22" rx="1.5" ry="2.1" fill="' + N + '"/><circle cx="16.45" cy="21.3" r=".55" fill="#fff"/>' +
+          '<path d="M14.6 20.6l-1.1-.9M15.1 20l-.7-1.1" stroke="' + N + '" stroke-width=".55" stroke-linecap="round"/>' +
+          '<path d="M23.2 22.6q1.8-2.2 3.6 0" fill="none" stroke="' + N + '" stroke-width="1" stroke-linecap="round"/></g>' +
+        // Sourcils inquiets
+        '<path class="ia-sourcils" d="M14.2 18.3l2.8-1.1M26.8 18.3l-2.8-1.1" stroke="' + N + '" stroke-width=".8" stroke-linecap="round"/>' +
         '<ellipse cx="12" cy="25.6" rx="2.3" ry="1.2" fill="#ff8f8f" opacity=".45"/><ellipse cx="28.8" cy="25.6" rx="2.3" ry="1.2" fill="#ff8f8f" opacity=".45"/>' +
-        '<path d="M18.6 25.6q1.9 1.6 3.8 0" fill="none" stroke="#24170c" stroke-width="1" stroke-linecap="round"/>' +
+        // Bouches : sourire, rire, petit « o », endormie
+        '<path class="ia-b-sourire" d="M18.6 25.6q1.9 1.6 3.8 0" fill="none" stroke="' + N + '" stroke-width="1" stroke-linecap="round"/>' +
+        '<path class="ia-b-rire" d="M18.2 25.2q2.3 3.2 4.6 0Z" fill="#c9605a" stroke="' + N + '" stroke-width=".7" stroke-linejoin="round"/>' +
+        '<ellipse class="ia-b-o" cx="20.5" cy="26.2" rx="1.1" ry="1.3" fill="#c9605a" stroke="' + N + '" stroke-width=".6"/>' +
+        '<path class="ia-b-dodo" d="M19.4 26h2.2" stroke="' + N + '" stroke-width=".9" stroke-linecap="round"/>' +
+        // Bonnet de nuit et étincelles du matin
+        '<g class="ia-bonnet"><path d="M11.6 12.4C13.8 6 19.8 1.6 27.6 3.4 30.4 4 32.6 6.2 33.4 8.8 31.2 7.6 29 7.8 27.8 9.4 25.6 8.2 22 7.8 18.6 9.2 16.2 10.2 13.8 11.4 11.6 12.4Z" fill="#1b3a66"/>' +
+          '<path d="M11.2 12.6C15.6 9.6 22.4 7.6 28.6 9.4" fill="none" stroke="#f7f1e1" stroke-width="2" stroke-linecap="round"/>' +
+          '<circle cx="33.6" cy="9.4" r="2" fill="#f7f1e1"/><circle cx="20" cy="5.6" r=".55" fill="#f5dc94"/><circle cx="25.4" cy="5" r=".45" fill="#f5dc94"/></g>' +
+        '<g class="ia-matin" fill="#f2c14e"><path d="M31.5 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/><path d="M35 12.5l.45 1.1 1.1.45-1.1.45-.45 1.1-.45-1.1-1.1-.45 1.1-.45Z"/></g>' +
       '</svg></span>';
   }
   var ICO_TEL = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" fill="currentColor"/></svg>';
@@ -242,7 +261,8 @@
   racine.id = "iaAssistant";
   racine.innerHTML =
     '<button type="button" class="ia-bulle" aria-haspopup="dialog" aria-controls="iaFenetre" aria-label="Une question ? Ouvrir Lémy, l\'assistante">' +
-      '<span class="ia-etiq" aria-hidden="true">Une question ?</span><span class="ia-rond">' + mascotte("ia-perso-bulle") + '<span class="ia-ombre"></span></span></button>' +
+      '<span class="ia-etiq" aria-hidden="true">Une question ?</span><span class="ia-dit" aria-hidden="true"></span>' +
+      '<span class="ia-rond">' + mascotte("ia-perso-bulle") + '<span class="ia-ombre"></span><span class="ia-zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span></span></button>' +
     '<div class="ia-fond" hidden></div>' +
     '<section class="ia-fen" id="iaFenetre" role="dialog" aria-modal="false" aria-labelledby="iaTitre" hidden>' +
       '<div class="ia-tete"><span class="ia-av">' + mascotte("ia-perso-tete") + '</span>' +
@@ -340,8 +360,10 @@
 
   function repondre(id) {
     var ecrit = message("bot ia-ecrit", "<span></span><span></span><span></span>");
+    emotion("pense");
     setTimeout(function () {
       retirer(ecrit);
+      emotion(id === "urgence" ? "inquiet" : "joie", id === "urgence" ? 0 : 1600);
       if (id === "urgence") {
         message("bot ia-urgence", "S'il s'agit d'une <b>urgence médicale</b>, appelez immédiatement le <a href=\"tel:15\">15</a> (SAMU) ou le <a href=\"tel:112\">112</a>.");
         return;
@@ -396,9 +418,19 @@
     document.body.classList.remove("ia-ouvert");
     bulle.setAttribute("aria-expanded", "false");
     bulle.focus();
+    etat(persoBulle, "clin", 1300);
+    activite();
   }
 
-  bulle.addEventListener("click", function () { fen.hidden ? ouvrir() : fermer(); });
+  bulle.addEventListener("click", function () {
+    if (!fen.hidden) { fermer(); return; }
+    reveiller(true);
+    if (calme) { ouvrir(); return; }
+    etat(persoBulle, "joie", 900);
+    persoBulle.classList.remove("ia-saute"); void persoBulle.offsetWidth; persoBulle.classList.add("ia-saute");
+    etincelles();
+    setTimeout(ouvrir, 420);
+  });
   window.addEventListener("popstate", function () { if (!fen.hidden) fermer(true); });
   // Retour sur la page depuis le cache du navigateur : Lémy repart fermée et à zéro.
   window.addEventListener("pageshow", function (e) { if (e.persisted && !fen.hidden) { histo = false; fermer(true); } });
@@ -433,4 +465,123 @@
   }
   window.addEventListener("scroll", visible, { passive: true });
   visible();
+
+  // ===== Petites animations de Lémy =====
+  var persoBulle = racine.querySelector(".ia-perso-bulle");
+  var dit = racine.querySelector(".ia-dit");
+  var rond = racine.querySelector(".ia-rond");
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var minuteurs = {};
+
+  // Expression d'un personnage (joie, pense, inquiet, clin, dodo, surpris, regard), puis retour au naturel.
+  function etat(el, e, duree) {
+    if (!el) return;
+    var cle = el.className;
+    clearTimeout(minuteurs[cle]);
+    el.setAttribute("data-e", e || "");
+    if (duree) minuteurs[cle] = setTimeout(function () { el.setAttribute("data-e", ""); }, duree);
+  }
+  function emotion(e, duree) {
+    etat(racine.querySelector(".ia-perso-tete"), e, duree);
+    etat(racine.querySelector(".ia-perso-accueil"), e, duree);
+  }
+
+  // Une petite phrase au-dessus de Lémy, quelques secondes.
+  var minuteurDit = null;
+  function parler(texte, duree) {
+    if (!fen.hidden || dort) return;
+    dit.textContent = texte;
+    racine.classList.add("ia-parle");
+    clearTimeout(minuteurDit);
+    minuteurDit = setTimeout(function () { racine.classList.remove("ia-parle"); }, duree || 3500);
+  }
+
+  function etincelles() {
+    if (calme || !rond.animate) return;
+    for (var i = 0; i < 10; i++) {
+      var e = document.createElement("span");
+      e.className = "ia-etincelle";
+      rond.appendChild(e);
+      var ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.5, dist = 34 + Math.random() * 22;
+      var a = e.animate([
+        { transform: "translate(-50%, -50%) scale(.4)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + Math.cos(ang) * dist + "px), calc(-50% + " + Math.sin(ang) * dist + "px)) scale(1)", opacity: 0 }
+      ], { duration: 650 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.3,1)" });
+      a.onfinish = (function (x) { return function () { x.remove(); }; })(e);
+    }
+  }
+
+  // Coucou à l'arrivée de la bulle (une fois par visite).
+  function dejaVu(cle) { try { if (sessionStorage.getItem(cle)) return true; sessionStorage.setItem(cle, "1"); } catch (e) {} return false; }
+  var coucouFait = false;
+  function coucou() {
+    if (coucouFait || !racine.classList.contains("ia-visible")) return;
+    coucouFait = true;
+    if (dejaVu("lemy-coucou")) return;
+    setTimeout(function () {
+      persoBulle.classList.add("ia-pop");
+      etat(persoBulle, "joie", 1500);
+      parler("Coucou ! Une question ?", 3500);
+    }, 500);
+  }
+  window.addEventListener("scroll", coucou, { passive: true });
+  coucou();
+
+  // Réactions à la page : la FAQ, et le téléphone de réservation (sur ordinateur).
+  if ("IntersectionObserver" in window) {
+    var faq = document.getElementById("faq");
+    if (faq) {
+      var oFaq = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting && fen.hidden && racine.classList.contains("ia-visible")) {
+          oFaq.disconnect();
+          etat(persoBulle, "joie", 1200);
+          parler("Psst… je peux répondre aussi !", 4000);
+        }
+      }, { threshold: 0.3 });
+      oFaq.observe(faq);
+    }
+    var tel = document.getElementById("telResa");
+    if (tel && window.matchMedia("(min-width: 901px)").matches) {
+      var oTel = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting && fen.hidden && racine.classList.contains("ia-visible")) {
+          oTel.disconnect();
+          etat(persoBulle, "regard", 2600);
+          parler("Le téléphone, c'est pour réserver 😉", 3800);
+        }
+      }, { threshold: 0.6 });
+      oTel.observe(tel);
+    }
+  }
+
+  // La sieste : 30 secondes sans rien faire, Lémy s'endort ; elle se réveille en sursaut au moindre geste.
+  var dort = false, derniereActivite = Date.now();
+  function reveiller(sansSursaut) {
+    if (!dort) return;
+    dort = false;
+    racine.classList.remove("ia-dort");
+    if (!sansSursaut) {
+      etat(persoBulle, "surpris", 800);
+      persoBulle.classList.remove("ia-sursaut"); void persoBulle.offsetWidth; persoBulle.classList.add("ia-sursaut");
+    } else {
+      etat(persoBulle, "", 0);
+    }
+  }
+  function activite() { derniereActivite = Date.now(); reveiller(false); }
+  ["scroll", "touchstart", "mousemove", "keydown", "wheel"].forEach(function (ev) {
+    window.addEventListener(ev, activite, { passive: true });
+  });
+  setInterval(function () {
+    if (dort || !fen.hidden || !racine.classList.contains("ia-visible")) return;
+    if (Date.now() - derniereActivite > 30000) {
+      dort = true;
+      racine.classList.remove("ia-parle");
+      racine.classList.add("ia-dort");
+      etat(persoBulle, "dodo", 0);
+    }
+  }, 2000);
+
+  // Selon l'heure : bonnet de nuit le soir et la nuit, petites étincelles le matin.
+  var h = new Date().getHours();
+  if (h >= 21 || h < 6) racine.classList.add("ia-nuit");
+  else if (h >= 6 && h < 10) racine.classList.add("ia-matin-on");
 })();
