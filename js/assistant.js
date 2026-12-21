@@ -267,9 +267,8 @@
         '<button type="button" class="ia-x" aria-label="Fermer l\'assistante">✕</button></div>' +
       '<div class="ia-fil" aria-live="polite"></div>' +
       '<form class="ia-saisie" autocomplete="off">' +
-        '<label class="ia-saisie-titre" for="iaChamp">✍️ Ou posez votre question avec vos mots</label>' +
-        '<span class="ia-champ-zone"><svg class="ia-crayon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>' +
-        '<input id="iaChamp" type="text" maxlength="200" placeholder="Ex : remboursé pour ma dialyse ?" enterkeyhint="send" /></span>' +
+        '<label class="ia-cache" for="iaChamp">Votre question</label>' +
+        '<input id="iaChamp" type="text" maxlength="200" placeholder="Écrivez votre question ici…" enterkeyhint="send" />' +
         '<button type="submit" aria-label="Envoyer">' + ICO_ENV + '</button>' +
       '</form>' +
       '<p class="ia-avert">Sans nom ni information médicale, s\'il vous plaît. Urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</p>' +
@@ -293,7 +292,6 @@
     }
   }
   window.addEventListener("resize", function () { if (!fen.hidden) ajusterAvert(); });
-  champ.addEventListener("input", function () { form.classList.toggle("ia-pret", champ.value.trim().length > 0); });
   var demarre = false;
 
   function bas() { fil.scrollTop = fil.scrollHeight; }
@@ -455,7 +453,6 @@
     var texte = champ.value.trim();
     if (!texte) return;
     champ.value = "";
-    form.classList.remove("ia-pret");
     demander(trouver(texte), texte);
   });
 

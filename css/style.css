@@ -2105,14 +2105,8 @@ body.ia-ouvert .ia-doigt, body.resa-ouverte .ia-doigt { display: none !important
 @media (prefers-reduced-motion: reduce) { .ia-doigt svg, .ia-cible { animation: none; } .ia-cible { opacity: .8; } }
 #iaAssistant.ia-guide .ia-dit { left: calc(100% + 8px); right: auto; bottom: 50%; margin-bottom: -18px; border-radius: 16px 16px 16px 4px; transform-origin: 0 100%; }
 
-/* Lémy : avertissement sur une ligne, case de texte mise en valeur */
+/* Lémy : avertissement sur une ligne, case de texte au contour doré */
 .ia-avert { white-space: nowrap; overflow: hidden; padding: 4px 10px 8px; font-size: 11px; }
-.ia-saisie { flex-wrap: wrap; row-gap: 6px; padding: 10px 12px 6px; background: linear-gradient(180deg, #fffaf0, #fff); border-top: 1px solid #ecdcb4; }
-.ia-saisie-titre { flex-basis: 100%; font-size: 12.5px; font-weight: 700; color: var(--navy-800); padding-left: 4px; }
-.ia-champ-zone { position: relative; flex: 1; min-width: 0; display: flex; }
-.ia-crayon { position: absolute; left: 14px; top: 50%; margin-top: -9px; color: #c8a24a; pointer-events: none; }
-.ia-saisie input { padding: 13px 14px 13px 40px; background: #fff; box-shadow: inset 0 0 0 1.5px #d7ae55, 0 4px 14px -8px rgba(200,162,74,.6); }
-.ia-saisie input::placeholder { color: #9aa1ab; font-style: italic; }
-.ia-saisie input:focus { outline: none; box-shadow: inset 0 0 0 2px #c8a24a, 0 0 0 4px rgba(215,174,85,.22); }
-.ia-saisie button { transition: background .2s ease, color .2s ease, transform .2s ease; }
-.ia-saisie.ia-pret button { background: linear-gradient(160deg, #f2d690, #c8a24a); color: var(--navy-900); transform: scale(1.06); }
+.ia-saisie { padding: 10px 12px 6px; }
+.ia-saisie input { background: #fff; box-shadow: inset 0 0 0 1px #d7ae55; }
+.ia-saisie input:focus { outline: none; box-shadow: inset 0 0 0 1.5px #c8a24a, 0 0 0 3px rgba(215,174,85,.2); }
