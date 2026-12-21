@@ -224,6 +224,20 @@
   var ICO_TEL = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" fill="currentColor"/></svg>';
   var ICO_ENV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5L4 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 
+  // Cartes de l'accueil : intitulé court et petite icône.
+  function ico(d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var CARTES = [
+    ["rembourse", "Remboursement", ico('<path d="M12 3 4 6v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V6l-8-3Z"/><path d="M9 12.5l2 2 4-4.5"/>')],
+    ["documents", "Documents", ico('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>')],
+    ["vsl", "Taxi ou VSL ?", ico('<path d="M5 16v-3.5l1.8-4.6c.3-.8 1-1.4 1.9-1.4h6.6c.9 0 1.6.6 1.9 1.4L19 12.5V16"/><path d="M4 16h16v2.5H4zM10 4h4"/>')],
+    ["zone", "Villes et hôpitaux", ico('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>')],
+    ["reguliers", "Trajets réguliers", ico('<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>')],
+    ["reserver", "Réserver", ico('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')],
+    ["horaires", "Horaires", ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')],
+    ["conductrice", "Conductrice", ico('<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/>')],
+    ["plus", "Autres questions", ico('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')]
+  ];
+
   var racine = document.createElement("div");
   racine.id = "iaAssistant";
   racine.innerHTML =
@@ -232,15 +246,15 @@
     '<div class="ia-fond" hidden></div>' +
     '<section class="ia-fen" id="iaFenetre" role="dialog" aria-modal="false" aria-labelledby="iaTitre" hidden>' +
       '<div class="ia-tete"><span class="ia-av">' + mascotte("ia-perso-tete") + '</span>' +
-        '<span><b id="iaTitre">Lémy, l\'assistante de la centrale</b><small>Répond instantanément</small></span>' +
+        '<span><b id="iaTitre">Lémy</b><small>Assistante de la centrale</small></span>' +
         '<button type="button" class="ia-x" aria-label="Fermer l\'assistante">✕</button></div>' +
-      '<p class="ia-avert">N\'écrivez ni votre nom ni d\'informations médicales. En cas d\'urgence, appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</p>' +
       '<div class="ia-fil" aria-live="polite"></div>' +
       '<form class="ia-saisie" autocomplete="off">' +
         '<label class="ia-cache" for="iaChamp">Votre question</label>' +
         '<input id="iaChamp" type="text" maxlength="200" placeholder="Écrivez votre question…" enterkeyhint="send" />' +
         '<button type="submit" aria-label="Envoyer">' + ICO_ENV + '</button>' +
       '</form>' +
+      '<p class="ia-avert">Sans nom ni information médicale, s\'il vous plaît. Urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</p>' +
     '</section>';
   document.body.appendChild(racine);
 
@@ -258,12 +272,51 @@
     var m = document.createElement("div");
     m.className = "ia-m " + cls;
     m.innerHTML = html;
-    fil.appendChild(m);
+    if (cls.indexOf("bot") === 0) {
+      var ligne = document.createElement("div");
+      ligne.className = "ia-ligne";
+      ligne.innerHTML = '<span class="ia-mini">' + mascotte("ia-perso-mini") + "</span>";
+      ligne.appendChild(m);
+      fil.appendChild(ligne);
+    } else {
+      fil.appendChild(m);
+    }
     bas();
     return m;
   }
+  function retirer(m) { var l = m.parentNode && m.parentNode.classList.contains("ia-ligne") ? m.parentNode : m; l.remove(); }
+
+  function accueil() {
+    var a = document.createElement("div");
+    a.className = "ia-accueil";
+    a.innerHTML = '<span class="ia-accueil-perso">' + mascotte("ia-perso-accueil") + '<span class="ia-ombre"></span></span>' +
+      '<p class="ia-accueil-titre">Bonjour, je suis Lémy 👋</p>' +
+      '<p class="ia-accueil-txt">Je réponds à vos questions sur le taxi conventionné. Touchez un sujet ou écrivez votre question.</p>';
+    var g = document.createElement("div");
+    g.className = "ia-grille ia-puces";
+    CARTES.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = '<span class="ia-g-ico">' + c[2] + "</span><span>" + c[1] + "</span>";
+      b.addEventListener("click", function () { choisir(c[0]); });
+      g.appendChild(b);
+    });
+    a.appendChild(g);
+    fil.appendChild(a);
+    fil.scrollTop = 0;
+  }
 
   var AUTRES = ["delai", "annuler", "attente", "accompagnant", "fauteuil", "hospitalisation", "distance", "aeroport", "paiement", "facture", "tarif", "nonmedical", "chauffeurs", "enfant"];
+
+  function choisir(id) {
+    if (id === "plus") {
+      fil.querySelectorAll(".ia-puces").forEach(function (p) { p.remove(); });
+      message("bot", "Voici d'autres questions qu'on me pose souvent :");
+      puces(AUTRES);
+      return;
+    }
+    demander(id, Q[id]);
+  }
 
   function puces(ids) {
     var w = document.createElement("div");
@@ -272,15 +325,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = Q[id];
-      b.addEventListener("click", function () {
-        if (id === "plus") {
-          fil.querySelectorAll(".ia-puces").forEach(function (p) { p.remove(); });
-          message("bot", "Voici d'autres questions qu'on me pose souvent :");
-          puces(AUTRES);
-          return;
-        }
-        demander(id, Q[id]);
-      });
+      b.addEventListener("click", function () { choisir(id); });
       w.appendChild(b);
     });
     fil.appendChild(w);
@@ -296,7 +341,7 @@
   function repondre(id) {
     var ecrit = message("bot ia-ecrit", "<span></span><span></span><span></span>");
     setTimeout(function () {
-      ecrit.remove();
+      retirer(ecrit);
       if (id === "urgence") {
         message("bot ia-urgence", "S'il s'agit d'une <b>urgence médicale</b>, appelez immédiatement le <a href=\"tel:15\">15</a> (SAMU) ou le <a href=\"tel:112\">112</a>.");
         return;
@@ -304,19 +349,28 @@
       if (!id) {
         message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions());
         puces(["rembourse", "documents", "zone", "plus"]);
+        caler();
         return;
       }
       var r = R[id];
       message("bot", r.t + actions());
       puces(r.suite);
+      caler();
     }, 450);
   }
 
+  var derniere = null;
   function demander(id, texte) {
     fil.querySelectorAll(".ia-puces").forEach(function (p) { p.remove(); });
     var m = message("moi", "");
     m.textContent = texte;
+    derniere = m;
     repondre(id);
+  }
+  // Après une réponse, la question posée remonte en haut pour lire la réponse depuis le début.
+  function caler() {
+    if (!derniere) return bas();
+    fil.scrollTop = Math.max(0, derniere.offsetTop - 10);
   }
 
   // Le bouton « retour » du téléphone ferme Lémy au lieu de quitter la page.
@@ -328,8 +382,8 @@
     bulle.setAttribute("aria-expanded", "true");
     if (!demarre) {
       demarre = true;
-      message("bot", "Bonjour 👋 Je suis Lémy ! Je réponds à vos questions sur le taxi conventionné. Choisissez une question ou écrivez la vôtre.");
-      puces(["rembourse", "documents", "vsl", "zone", "reguliers", "reserver", "horaires", "conductrice", "plus"]);
+      derniere = null;
+      accueil();
     }
     if (window.matchMedia("(min-width: 900px)").matches) champ.focus();
   }
