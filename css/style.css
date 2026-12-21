@@ -1931,3 +1931,101 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 @media (min-width: 901px) and (max-width: 1039px) {
   .main-nav a[href$="#pourquoi"] { display: none; }
 }
+
+/* ===================================================================
+   Version mobile, dans le même style que le PC (« Pourquoi nous »,
+   étapes, chiffres, avis, FAQ)
+   =================================================================== */
+@media (max-width: 899px) {
+  /* « Pourquoi nous » : bandeau bleu nuit, cartes numérotées en or */
+  #pourquoi { background: radial-gradient(140% 70% at 10% 0%, #17365e, #071a33 70%); color: #fff; }
+  #pourquoi h2 { color: #fff; }
+  #pourquoi .why-grid { counter-reset: atout; gap: 12px; }
+  #pourquoi .why-item { counter-increment: atout; position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 4px;
+    padding: 18px 18px 18px 16px; border-radius: 18px; overflow: hidden; border: 0 !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px rgba(215,174,85,.45); }
+  #pourquoi .why-item::before { content: "0" counter(atout); grid-row: 1 / span 2; align-self: start;
+    font: 400 1.7rem/1 'Archivo Black', sans-serif; color: transparent; -webkit-text-stroke: 1px #d7ae55; }
+  #pourquoi .why-item::after { content: ""; position: absolute; left: 16px; top: 0; width: 34px; height: 3px; border-radius: 0 0 3px 3px; background: #d7ae55; }
+  #pourquoi .why-item > * { grid-column: 2; }
+  #pourquoi .why-item h3 { color: #f5dc94; font-size: .98rem; }
+  #pourquoi .why-item p { color: rgba(255,255,255,.78); font-size: .9rem; }
+
+  /* Étapes : trajet doré vertical reliant les 3 icônes */
+  #comment { background: var(--paper-alt); }
+  #comment .steps { position: relative; gap: 22px; }
+  #comment .steps::before { content: ""; position: absolute; left: 31px; top: 34px; bottom: 60px; width: 2px;
+    background: repeating-linear-gradient(180deg, var(--gold-500) 0 8px, transparent 8px 14px); }
+  #comment .step { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; padding: 0; }
+  #comment .step > * { grid-column: 2; }
+  #comment .step-number { display: none; }
+  #comment .step-ico { grid-column: 1; grid-row: 1 / span 3; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; border-radius: 50%; background: var(--navy-900); color: var(--gold-400);
+    box-shadow: 0 0 0 6px var(--paper-alt), 0 0 0 7px rgba(200,162,74,.45), var(--shadow-md); }
+  #comment .step:last-child .step-ico { background: linear-gradient(145deg, #e7c77a, #c8a24a); color: var(--navy-900); }
+  #comment .step-ico svg { width: 26px; height: 26px; }
+  #comment .step-ico b { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: #fff; color: var(--navy-900);
+    font: 400 .75rem/1 var(--font-head); box-shadow: 0 0 0 2px var(--gold-500); }
+  #comment .step h3 { margin-top: 6px; }
+  #comment .step p { color: var(--ink-soft); }
+  #comment .step-tag { display: inline-block; justify-self: start; margin-top: 10px; padding: 5px 12px; border-radius: 999px;
+    font-size: .74rem; font-weight: 600; color: var(--navy-800); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* Chiffres : un seul panneau nuit sur la photo, garanties en bas */
+  .trust-section { display: none; }
+  .stats-section { padding: 36px 0; }
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-radius: 22px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(7,26,51,.95), rgba(7,26,51,.8)), url("../icons/hero-taxi-soir.webp") 60% 55% / cover;
+    box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(215,174,85,.35); }
+  .stat-card { position: relative; background: none; border: 0; border-radius: 0; padding: 24px 6px 20px; }
+  .stat-card + .stat-card::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(215,174,85,.6), transparent); }
+  .stat-number { font-size: 1.75rem; margin-bottom: 10px;
+    background: linear-gradient(180deg, #f5dc94 0%, #d7ae55 60%, #b8903c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  .stat-label::before { content: ""; display: block; width: 22px; height: 2px; margin: 0 auto 9px; border-radius: 2px; background: #d7ae55; }
+  .stats-garanties { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; list-style: none; margin: 0;
+    padding: 14px 16px 16px; border-top: 1px solid rgba(215,174,85,.28); background: rgba(3,12,26,.35); }
+  .stats-garanties li { display: flex; align-items: center; gap: 7px; font-size: .74rem; font-weight: 600; line-height: 1.3; color: rgba(255,255,255,.85); }
+  .stats-garanties svg { width: 15px; height: 15px; color: #d7ae55; flex: none; }
+
+  /* Avis : note dans un encadré nuit, cartes avec initiales */
+  #avis .reviews-summary { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; margin-bottom: 16px;
+    padding: 18px 20px; border-radius: 18px; background: radial-gradient(120% 120% at 0% 0%, #17365e, #071a33 70%);
+    box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(215,174,85,.4); }
+  #avis .reviews-score { grid-row: 1 / span 2; font: 400 2.4rem/1 var(--font-head);
+    background: linear-gradient(180deg, #f5dc94, #c8a24a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  #avis .reviews-stars { color: #d7ae55; }
+  #avis .reviews-count { color: rgba(255,255,255,.75); font-size: .85rem; }
+  #avis .review-card { position: relative; padding: 18px 18px 16px; background: #fff; border: 0; border-radius: 16px;
+    box-shadow: 0 10px 26px -18px rgba(11,31,58,.35), inset 0 0 0 1px var(--line); }
+  #avis .review-card::before { content: "\201C"; position: absolute; top: 4px; right: 16px; font: 400 3.6rem/1 Georgia, serif; color: rgba(200,162,74,.28); }
+  #avis .review-card p { margin-bottom: 14px; }
+  #avis .review-card footer { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--navy-900); }
+  #avis .review-av { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--navy-900); color: #d7ae55; font-size: .72rem; }
+  #avis .review-card footer small { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-soft); }
+
+  /* FAQ : questions numérotées, « + » dans un rond, encadré d'aide */
+  #faq .faq-list { counter-reset: faq; }
+  #faq .faq-item { counter-increment: faq; border: 0; border-radius: 14px; box-shadow: 0 8px 24px -18px rgba(11,31,58,.35), inset 0 0 0 1px var(--line); }
+  #faq .faq-item[open] { box-shadow: 0 12px 28px -18px rgba(11,31,58,.45), inset 3px 0 0 #c8a24a, inset 0 0 0 1px rgba(200,162,74,.45); }
+  #faq .faq-item summary { justify-content: flex-start; gap: 12px; }
+  #faq .faq-item summary::before { content: "0" counter(faq); flex: none; width: 24px; font: 400 .85rem/1 var(--font-head); color: #c8a24a; }
+  #faq .faq-item summary::after { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+    border-radius: 50%; font-size: 1rem; line-height: 1; box-shadow: inset 0 0 0 1px rgba(200,162,74,.6); }
+  #faq .faq-item[open] summary::after { background: var(--navy-900); color: #d7ae55; box-shadow: none; }
+  #faq .faq-item p { padding-left: 36px; color: var(--ink-soft); }
+  #faq .faq-aside { display: block; margin-top: 20px; padding: 20px 22px; border-radius: 18px; color: #fff; text-align: center;
+    background: radial-gradient(120% 120% at 0% 0%, #17365e, #071a33 70%); box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(215,174,85,.4); }
+  #faq .faq-aside p { margin: 0 0 4px; color: rgba(255,255,255,.75); font-size: .9rem; }
+  #faq .faq-aside .faq-aside-titre { color: #f5dc94; font: 400 1.05rem/1.2 var(--font-head); margin-bottom: 6px; }
+  #faq .faq-aside-tel { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 22px; border-radius: 999px;
+    background: linear-gradient(180deg, #f0d48a, #c8a24a); color: var(--navy-900); font-weight: 700; text-decoration: none; }
+}
+@media (max-width: 380px) {
+  .stat-number { font-size: 1.5rem; }
+  .stat-label { font-size: .6rem; letter-spacing: .02em; }
+  .stat-card { padding-left: 4px; padding-right: 4px; }
+}
