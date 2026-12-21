@@ -2103,3 +2103,4 @@ body.ia-ouvert .ia-doigt, body.resa-ouverte .ia-doigt { display: none !important
 @keyframes iaAppui { 0%, 100% { transform: translate(6px, 10px) rotate(-12deg); } 45% { transform: translate(0, 0) rotate(-12deg) scale(.94); } 55% { transform: translate(0, 0) rotate(-12deg) scale(.94); } }
 @keyframes iaOnde { 0%, 40% { transform: scale(.3); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ia-doigt svg, .ia-cible { animation: none; } .ia-cible { opacity: .8; } }
+#iaAssistant.ia-guide .ia-dit { left: calc(100% + 8px); right: auto; bottom: 50%; margin-bottom: -18px; border-radius: 16px 16px 16px 4px; transform-origin: 0 100%; }

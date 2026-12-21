@@ -566,7 +566,9 @@
     if (c !== cibleCourante) {
       cibleCourante = c;
       etat(persoBulle, "regard", 0);
-      parler(telG.classList.contains("ouvert") ? "Ici pour réserver !" : "Touchez l'écran !", 3500);
+      // Le petit message seulement s'il y a la place à droite (sur ordinateur), pour ne jamais cacher l'écran.
+      if (window.innerWidth - (x + 70) > 180) parler(telG.classList.contains("ouvert") ? "Ici pour réserver !" : "Touchez l'écran !", 3500);
+      else racine.classList.remove("ia-parle");
     }
     boucle = requestAnimationFrame(placer);
   }
