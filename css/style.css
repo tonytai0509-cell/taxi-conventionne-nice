@@ -1931,3 +1931,62 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 @media (min-width: 901px) and (max-width: 1039px) {
   .main-nav a[href$="#pourquoi"] { display: none; }
 }
+
+/* ===== Assistant « Une question ? » (réponses préparées, sans IA) ===== */
+#iaAssistant { font-family: var(--font-body); }
+.ia-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ia-bulle { position: fixed; right: 16px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 10px;
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+#iaAssistant.ia-visible .ia-bulle { opacity: 1; transform: none; pointer-events: auto; }
+body.tel-en-vue .ia-bulle, body.resa-ouverte .ia-bulle, body.saisie-adresse .ia-bulle { opacity: 0 !important; pointer-events: none !important; }
+.ia-bulle:focus:not(:focus-visible) { outline: none; }
+.ia-etiq { display: none; background: #fff; color: var(--navy-900); font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;
+  box-shadow: 0 8px 22px -10px rgba(7,26,51,.45), inset 0 0 0 1px rgba(200,162,74,.5); }
+.ia-rond { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: var(--navy-900);
+  background: linear-gradient(160deg, #f2d690, #c8a24a); box-shadow: 0 12px 26px -10px rgba(7,26,51,.6), 0 0 0 3px rgba(255,255,255,.9); }
+.ia-rond::after { content: ""; position: absolute; top: 3px; right: 3px; width: 11px; height: 11px; border-radius: 50%; background: #45d483; box-shadow: 0 0 0 2px #fff; }
+body.ia-ouvert .ia-bulle { opacity: 0 !important; pointer-events: none !important; }
+.ia-fond { position: fixed; inset: 0; z-index: 65; background: rgba(7,26,51,.45); }
+.ia-fen { position: fixed; z-index: 70; left: 10px; right: 10px; top: 70px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column;
+  background: #f7f5ef; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px -20px rgba(7,26,51,.55), inset 0 0 0 1px rgba(200,162,74,.45); }
+.ia-fen[hidden], .ia-fond[hidden] { display: none; }
+.ia-tete { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px 16px; color: #fff; border-bottom: 2px solid #c8a24a;
+  background: radial-gradient(120% 140% at 0% 0%, #17365e, #071a33 70%); }
+.ia-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--navy-900); color: #d7ae55; box-shadow: 0 0 0 2px #c8a24a; }
+.ia-tete b { display: block; font-size: 15px; }
+.ia-tete small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,.75); }
+.ia-tete small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #45d483; }
+.ia-x { margin-left: auto; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 15px; }
+.ia-avert { margin: 10px 12px 0; padding: 8px 12px; border-radius: 12px; background: #fff; font-size: 11.5px; line-height: 1.45; color: #55606e; box-shadow: inset 0 0 0 1px #e6e1d4; }
+.ia-avert a { color: var(--navy-900); font-weight: 700; }
+.ia-fil { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ia-m { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.ia-m.bot { align-self: flex-start; background: #fff; color: var(--ink); border-bottom-left-radius: 5px; box-shadow: 0 6px 16px -12px rgba(7,26,51,.4), inset 0 0 0 1px #ece4d0; }
+.ia-m.bot a { color: var(--navy-800); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(200,162,74,.7); text-underline-offset: 2px; }
+.ia-m.moi { align-self: flex-end; background: var(--navy-900); color: #fff; border-bottom-right-radius: 5px; }
+.ia-m.ia-urgence { background: #fdeaea; box-shadow: inset 0 0 0 1px #f1b8b3; }
+.ia-ecrit { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.ia-ecrit span { width: 7px; height: 7px; border-radius: 50%; background: #c8a24a; animation: iaPoint 1s ease-in-out infinite; }
+.ia-ecrit span:nth-child(2) { animation-delay: .15s; } .ia-ecrit span:nth-child(3) { animation-delay: .3s; }
+@keyframes iaPoint { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.ia-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ia-m.bot .ia-actions a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--navy-900); }
+.ia-m.bot .ia-actions .a1 { background: linear-gradient(180deg, #f0d48a, #c8a24a); }
+.ia-m.bot .ia-actions .a2 { background: #fff; box-shadow: inset 0 0 0 1px #c8a24a; }
+.ia-puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.ia-puces button { padding: 8px 13px; border: 0; border-radius: 999px; background: #fff; cursor: pointer; font: 600 12.5px var(--font-body); color: var(--navy-800);
+  box-shadow: inset 0 0 0 1px rgba(200,162,74,.65); text-align: left; transition: background .2s ease; }
+.ia-puces button:hover { background: var(--gold-100); }
+.ia-saisie { display: flex; gap: 10px; align-items: center; margin: 0; padding: 10px 12px; background: #fff; border-top: 1px solid #e6e1d4; }
+.ia-saisie input { flex: 1; min-width: 0; padding: 12px 15px; border: 0; border-radius: 999px; background: #f6f4ee; font: 16px var(--font-body); color: var(--ink); }
+.ia-saisie input:focus { outline: 2px solid rgba(200,162,74,.6); }
+.ia-saisie button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--navy-900); color: #d7ae55; }
+@media (min-width: 901px) {
+  .ia-bulle { right: 28px; bottom: 28px; }
+  .ia-etiq { display: inline-block; }
+  .ia-fond { display: none !important; }
+  .ia-fen { left: auto; top: auto; right: 28px; bottom: 28px; width: 390px; height: min(640px, calc(100vh - 120px)); }
+}
+@media (prefers-reduced-motion: reduce) { .ia-bulle { transition: none; } .ia-ecrit span { animation: none; } }
