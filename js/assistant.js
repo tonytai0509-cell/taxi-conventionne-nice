@@ -459,12 +459,13 @@
     }
   });
 
-  // La bulle apparaît une fois qu'on a commencé à descendre (pour ne pas cacher le titre).
+  // Lémy apparaît d'un coup peu après l'ouverture de la page, puis reste toujours là.
   function visible() {
-    racine.classList.toggle("ia-visible", window.scrollY > 300 || !fen.hidden);
+    racine.classList.add("ia-visible");
+    coucou();
   }
-  window.addEventListener("scroll", visible, { passive: true });
-  visible();
+  if (document.readyState === "complete") setTimeout(visible, 900);
+  else window.addEventListener("load", function () { setTimeout(visible, 900); });
 
   // ===== Petites animations de Lémy =====
   var persoBulle = racine.querySelector(".ia-perso-bulle");
@@ -517,15 +518,12 @@
   function coucou() {
     if (coucouFait || !racine.classList.contains("ia-visible")) return;
     coucouFait = true;
+    // Elle surgit avec un petit « pop » à chaque ouverture de page ; le « Coucou » une fois par visite.
+    persoBulle.classList.add("ia-pop");
+    etat(persoBulle, "joie", 1500);
     if (dejaVu("lemy-coucou")) return;
-    setTimeout(function () {
-      persoBulle.classList.add("ia-pop");
-      etat(persoBulle, "joie", 1500);
-      parler("Coucou ! Une question ?", 3500);
-    }, 500);
+    setTimeout(function () { parler("Coucou ! Une question ?", 3500); }, 600);
   }
-  window.addEventListener("scroll", coucou, { passive: true });
-  coucou();
 
   // Réactions à la page : la FAQ, et le téléphone de réservation (sur ordinateur).
   if ("IntersectionObserver" in window) {

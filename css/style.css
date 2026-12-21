@@ -1937,10 +1937,10 @@ body.tel-en-vue .mobile-action-bar { transform: translateY(110%); }
 .ia-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ia-bulle { position: fixed; right: 16px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 10px;
   padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+  opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease, bottom .35s ease; }
 #iaAssistant.ia-visible .ia-bulle { opacity: 1; transform: none; pointer-events: auto; }
 body.resa-ouverte .ia-bulle, body.saisie-adresse .ia-bulle { opacity: 0 !important; pointer-events: none !important; }
-@media (max-width: 900px) { body.tel-en-vue .ia-bulle { opacity: 0 !important; pointer-events: none !important; } }
+
 .ia-bulle:focus:not(:focus-visible) { outline: none; }
 .ia-etiq { display: none; background: #fff; color: var(--navy-900); font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;
   box-shadow: 0 8px 22px -10px rgba(7,26,51,.45), inset 0 0 0 1px rgba(200,162,74,.5); }
