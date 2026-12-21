@@ -412,8 +412,8 @@
     // ne pas generer de reservation ni de cout publicitaire inutile.
     var MOTS_MONACO = /monaco|chpg|princesse[\s-]?grace|monte[\s-]?carlo|fontvieille|la\s+condamine|98000|98100|moneghetti|larvotto/i;
     var MESSAGE_MONACO =
-      "Désolé, nous n'effectuons pas de courses vers ou depuis Monaco. " +
-      "Merci de choisir un autre trajet.";
+      "Désolé, nous n'effectuons pas de transport médical vers ou depuis Monaco. " +
+      "Pour une course privée, appelez le 04 48 47 24 84.";
     function trajetMonaco() {
       var champs = [priseEnChargeInput, destinationInput, communeDepartInput, communeArriveeInput];
       for (var i = 0; i < champs.length; i++) {
