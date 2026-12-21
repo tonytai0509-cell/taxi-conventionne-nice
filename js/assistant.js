@@ -319,8 +319,11 @@
     repondre(id);
   }
 
+  // Le bouton « retour » du téléphone ferme Lémy au lieu de quitter la page.
+  var histo = false;
   function ouvrir() {
     fen.hidden = false; fond.hidden = false;
+    if (!histo && window.history && history.pushState) { try { history.pushState({ lemy: 1 }, ""); histo = true; } catch (e) {} }
     document.body.classList.add("ia-ouvert");
     bulle.setAttribute("aria-expanded", "true");
     if (!demarre) {
@@ -330,8 +333,10 @@
     }
     if (window.matchMedia("(min-width: 900px)").matches) champ.focus();
   }
-  function fermer() {
+  function fermer(depuisRetour) {
+    if (fen.hidden) return;
     fen.hidden = true; fond.hidden = true;
+    if (histo) { histo = false; if (depuisRetour !== true) { try { history.back(); } catch (e) {} } }
     // À la prochaine ouverture, la conversation repart de zéro.
     fil.innerHTML = ""; champ.value = ""; demarre = false;
     document.body.classList.remove("ia-ouvert");
@@ -340,6 +345,9 @@
   }
 
   bulle.addEventListener("click", function () { fen.hidden ? ouvrir() : fermer(); });
+  window.addEventListener("popstate", function () { if (!fen.hidden) fermer(true); });
+  // Retour sur la page depuis le cache du navigateur : Lémy repart fermée et à zéro.
+  window.addEventListener("pageshow", function (e) { if (e.persisted && !fen.hidden) { histo = false; fermer(true); } });
   racine.querySelector(".ia-x").addEventListener("click", fermer);
   fond.addEventListener("click", fermer);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !fen.hidden) fermer(); });
