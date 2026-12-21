@@ -417,6 +417,7 @@
     bulle.focus();
     etat(persoBulle, "clin", 1300);
     activite();
+    setTimeout(function () { if (telEnVue()) guider(true); }, 1400);
   }
 
   bulle.addEventListener("click", function () {
@@ -522,7 +523,7 @@
     setTimeout(function () { parler("Coucou ! Une question ?", 3500); }, 600);
   }
 
-  // Réactions à la page : la FAQ, et le téléphone de réservation (sur ordinateur).
+  // Réaction à la page : la FAQ.
   if ("IntersectionObserver" in window) {
     var faq = document.getElementById("faq");
     if (faq) {
@@ -535,17 +536,66 @@
       }, { threshold: 0.3 });
       oFaq.observe(faq);
     }
-    var tel = document.getElementById("telResa");
-    if (tel && window.matchMedia("(min-width: 901px)").matches) {
-      var oTel = new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && fen.hidden && racine.classList.contains("ia-visible")) {
-          oTel.disconnect();
-          etat(persoBulle, "regard", 2600);
-          parler("Le téléphone, c'est pour réserver 😉", 3800);
-        }
-      }, { threshold: 0.6 });
-      oTel.observe(tel);
+  }
+
+  // ===== Au téléphone de réservation : Lémy vient à côté et montre où appuyer =====
+  var telG = document.getElementById("telResa");
+  var guide = false, cibleCourante = null, boucle = null;
+  var doigt = document.createElement("span");
+  doigt.className = "ia-doigt";
+  doigt.setAttribute("aria-hidden", "true");
+  doigt.innerHTML = '<span class="ia-cible"></span><svg viewBox="0 0 24 24" width="30" height="30"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V15c0 3.9-2.6 6.5-6.2 6.5-2.4 0-3.9-1-5.1-2.8L4.9 15a1.5 1.5 0 0 1 2.4-1.8L9 15V11Z" fill="#fff" stroke="#0b1f3a" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  racine.appendChild(doigt);
+
+  function cibleTel() {
+    return telG.classList.contains("ouvert") ? telG.querySelector(".tel-app-resa-icone") : telG.querySelector(".tel-glisser i");
+  }
+  function placer() {
+    if (!guide) return;
+    var c = cibleTel();
+    if (!c) return;
+    var r = c.getBoundingClientRect(), rt = telG.getBoundingClientRect();
+    var tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    // La main : le bout du doigt sur la cible.
+    doigt.style.left = (tx - 12.5) + "px";
+    doigt.style.top = (ty - 3) + "px";
+    // Lémy : au bord droit du téléphone, à la hauteur de la cible.
+    var x = Math.min(rt.right - 22, window.innerWidth - 70), y = Math.max(70, Math.min(ty - 30, window.innerHeight - 140));
+    bulle.style.left = x + "px"; bulle.style.top = y + "px";
+    bulle.style.right = "auto"; bulle.style.bottom = "auto";
+    if (c !== cibleCourante) {
+      cibleCourante = c;
+      etat(persoBulle, "regard", 0);
+      parler(telG.classList.contains("ouvert") ? "Ici pour réserver !" : "Touchez l'écran !", 3500);
     }
+    boucle = requestAnimationFrame(placer);
+  }
+  function guider(oui) {
+    if (oui === guide) return;
+    if (oui && (!fen.hidden || !racine.classList.contains("ia-visible"))) return;
+    guide = oui;
+    racine.classList.toggle("ia-guide", oui);
+    cancelAnimationFrame(boucle);
+    if (oui) {
+      reveiller(true);
+      cibleCourante = null;
+      placer();
+    } else {
+      bulle.style.left = bulle.style.top = bulle.style.right = bulle.style.bottom = "";
+      etat(persoBulle, "", 0);
+      racine.classList.remove("ia-parle");
+    }
+  }
+  if (telG && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) {
+      guider(e[0].intersectionRatio >= 0.55);
+    }, { threshold: [0, 0.55, 0.8, 1] }).observe(telG);
+  }
+  bulle.addEventListener("click", function () { if (guide) guider(false); }, true);
+  function telEnVue() {
+    if (!telG) return false;
+    var r = telG.getBoundingClientRect(), vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+    return r.height > 0 && vis / Math.min(r.height, window.innerHeight) >= 0.55;
   }
 
   // La sieste : 30 secondes sans rien faire, Lémy s'endort ; elle se réveille en sursaut au moindre geste.
@@ -566,7 +616,7 @@
     window.addEventListener(ev, activite, { passive: true });
   });
   setInterval(function () {
-    if (dort || !fen.hidden || !racine.classList.contains("ia-visible")) return;
+    if (dort || guide || !fen.hidden || !racine.classList.contains("ia-visible")) return;
     if (Date.now() - derniereActivite > 30000) {
       dort = true;
       racine.classList.remove("ia-parle");
