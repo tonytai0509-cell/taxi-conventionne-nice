@@ -48,7 +48,7 @@
       suite: ["rembourse", "documents"]
     },
     zone: {
-      t: "Nous intervenons à <b>Nice</b> et dans les Alpes-Maritimes : <a href=\"taxi-conventionne-saint-laurent-du-var.html\">Saint-Laurent-du-Var</a>, <a href=\"taxi-conventionne-cagnes-sur-mer.html\">Cagnes-sur-Mer</a>, <a href=\"taxi-conventionne-antibes.html\">Antibes</a>, <a href=\"taxi-conventionne-cannes.html\">Cannes</a>, <a href=\"taxi-conventionne-grasse.html\">Grasse</a>, <a href=\"taxi-conventionne-menton.html\">Menton</a>…<br><br>Hôpitaux et centres de soins : <a href=\"taxi-hopital-pasteur-nice.html\">Pasteur</a>, <a href=\"taxi-hopital-archet-nice.html\">l'Archet</a>, <a href=\"taxi-centre-antoine-lacassagne-nice.html\">Antoine-Lacassagne</a>, <a href=\"taxi-clinique-saint-george-nice.html\">Saint George</a>, <a href=\"taxi-hopital-les-sources-nice.html\">Les Sources</a>.<br><br>Pas de courses vers ou depuis Monaco.",
+      t: "Nous intervenons à <b>Nice</b> et dans les Alpes-Maritimes : <a href=\"taxi-conventionne-saint-laurent-du-var.html\">Saint-Laurent-du-Var</a>, <a href=\"taxi-conventionne-cagnes-sur-mer.html\">Cagnes-sur-Mer</a>, <a href=\"taxi-conventionne-antibes.html\">Antibes</a>, <a href=\"taxi-conventionne-cannes.html\">Cannes</a>, <a href=\"taxi-conventionne-grasse.html\">Grasse</a>, <a href=\"taxi-conventionne-menton.html\">Menton</a>…<br><br>Hôpitaux et centres de soins : <a href=\"taxi-hopital-pasteur-nice.html\">Pasteur</a>, <a href=\"taxi-hopital-archet-nice.html\">l'Archet</a>, <a href=\"taxi-centre-antoine-lacassagne-nice.html\">Antoine-Lacassagne</a>, <a href=\"taxi-clinique-saint-george-nice.html\">Saint George</a>, <a href=\"taxi-hopital-les-sources-nice.html\">Les Sources</a>.<br><br>Pas de transport médical vers ou depuis Monaco (les courses privées, oui).",
       suite: ["reserver", "reguliers"]
     },
     reguliers: {
@@ -56,9 +56,8 @@
       suite: ["documents", "rembourse"]
     },
     reserver: {
-      t: "Trois possibilités :<br>• par <b>téléphone</b> au " + TEL_AFF + " ;<br>• par <b>WhatsApp</b> ;<br>• <b>en ligne</b>, sans compte, en moins de deux minutes.<br><br>La centrale vous recontacte pour confirmer la course.",
-      suite: ["documents", "horaires"],
-      wa: true
+      t: "Deux possibilités :<br>• par <b>téléphone</b> au " + TEL_AFF + " ;<br>• <b>en ligne</b>, sans compte, en moins de deux minutes.<br><br>La centrale vous recontacte pour confirmer la course.",
+      suite: ["documents", "horaires"]
     },
     horaires: {
       t: "La centrale est disponible <b>7j/7</b>. Pour un rendez-vous médical, pensez à réserver à l'avance, surtout pour les trajets réguliers.",
@@ -77,9 +76,8 @@
       suite: ["reserver", "annuler", "horaires"]
     },
     annuler: {
-      t: "Prévenez la centrale <b>le plus tôt possible</b>, par téléphone ou WhatsApp. Une course annulée à l'avance, c'est une place libérée pour un autre patient.",
-      suite: ["delai", "reserver"],
-      wa: true
+      t: "Prévenez la centrale <b>le plus tôt possible</b>, par téléphone. Une course annulée à l'avance, c'est une place libérée pour un autre patient.",
+      suite: ["delai", "reserver"]
     },
     hospitalisation: {
       t: "Oui, nous organisons l'<b>entrée à l'hôpital</b> comme le <b>retour à domicile</b> après une hospitalisation, sur prescription médicale de transport. Appelez la centrale avec la date et l'heure prévues.",
@@ -114,7 +112,7 @@
       suite: ["aeroport", "reserver"]
     },
     aeroport: {
-      t: "Aéroport, gare, port, montagne… <b>Du moment que ça roule, on y va !</b> 🚕 Seule exception : pas de courses vers ou depuis Monaco.",
+      t: "Aéroport, gare, port, montagne… <b>Du moment que ça roule, on y va !</b> 🚕 Seule exception : pas de transport médical vers ou depuis Monaco.",
       suite: ["nonmedical", "reserver", "delai"]
     },
     facture: {
@@ -289,10 +287,9 @@
     bas();
   }
 
-  function actions(wa) {
+  function actions() {
     var html = '<div class="ia-actions"><a class="a1" href="tel:' + TEL + '">' + ICO_TEL + ' Appeler la centrale</a>' +
       '<a class="a2 ia-resa" href="' + CAREE + '" target="_blank" rel="noopener">Réserver en ligne</a>';
-    if (wa) html += '<a class="a2" href="https://wa.me/33624125779" target="_blank" rel="noopener">WhatsApp</a>';
     return html + "</div>";
   }
 
@@ -305,12 +302,12 @@
         return;
       }
       if (!id) {
-        message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions(false));
+        message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions());
         puces(["rembourse", "documents", "zone", "plus"]);
         return;
       }
       var r = R[id];
-      message("bot", r.t + actions(r.wa));
+      message("bot", r.t + actions());
       puces(r.suite);
     }, 450);
   }
@@ -335,6 +332,8 @@
   }
   function fermer() {
     fen.hidden = true; fond.hidden = true;
+    // À la prochaine ouverture, la conversation repart de zéro.
+    fil.innerHTML = ""; champ.value = ""; demarre = false;
     document.body.classList.remove("ia-ouvert");
     bulle.setAttribute("aria-expanded", "false");
     bulle.focus();
