@@ -87,8 +87,25 @@
     return null;
   }
 
-  var ICO_BULLE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9" cy="9.6" r="1.1" fill="currentColor"/><circle cx="12" cy="9.6" r="1.1" fill="currentColor"/><circle cx="15" cy="9.6" r="1.1" fill="currentColor"/></svg>';
-  var ICO_TAXI = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 16V12.5l1.8-4.6c.3-.8 1-1.4 1.9-1.4h6.6c.9 0 1.6.6 1.9 1.4L19 12.5V16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 16h16v2.5H4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="13.6" r="1" fill="currentColor"/><circle cx="16" cy="13.6" r="1" fill="currentColor"/><path d="M10 4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  // Petite mascotte : un taxi doré aux grands yeux (cligne des yeux de temps en temps).
+  function mascotte(id, taille) {
+    return '<svg class="ia-mascotte" width="' + taille + '" height="' + taille + '" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7df9c"/><stop offset="1" stop-color="#cf9f3f"/></linearGradient></defs>' +
+      '<rect x="23" y="5" width="18" height="8" rx="2.5" fill="#0b1f3a"/>' +
+      '<text x="32" y="11.3" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="5.6" fill="#f2d690">TAXI</text>' +
+      '<path d="M13 31 19.5 15.5Q20.5 13 23.5 13h17q3 0 4 2.5L51 31Z" fill="url(#' + id + 'c)"/>' +
+      '<path d="M18.5 29 23.2 17.6q.6-1.4 2.2-1.4h13.2q1.6 0 2.2 1.4L45.5 29Z" fill="#0b1f3a"/>' +
+      '<g class="ia-yeux"><ellipse cx="27" cy="23" rx="4" ry="4.4" fill="#fff"/><ellipse cx="37" cy="23" rx="4" ry="4.4" fill="#fff"/>' +
+      '<circle cx="27.6" cy="23.6" r="2.4" fill="#0b1f3a"/><circle cx="37.6" cy="23.6" r="2.4" fill="#0b1f3a"/>' +
+      '<circle cx="28.5" cy="22.4" r=".9" fill="#fff"/><circle cx="38.5" cy="22.4" r=".9" fill="#fff"/></g>' +
+      '<rect x="7" y="28" width="50" height="19" rx="8" fill="url(#' + id + 'c)"/>' +
+      '<circle cx="15" cy="36" r="4.2" fill="#fffbe9"/><circle cx="49" cy="36" r="4.2" fill="#fffbe9"/>' +
+      '<ellipse cx="22.5" cy="39.5" rx="3" ry="1.8" fill="#f08a7e" opacity=".45"/><ellipse cx="41.5" cy="39.5" rx="3" ry="1.8" fill="#f08a7e" opacity=".45"/>' +
+      '<path d="M27.5 37.5q4.5 4.5 9 0" fill="none" stroke="#0b1f3a" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="11" y="44" width="42" height="4.5" rx="2.2" fill="#0b1f3a" opacity=".85"/>' +
+      '<rect x="12" y="47" width="9" height="8" rx="3" fill="#0b1f3a"/><rect x="43" y="47" width="9" height="8" rx="3" fill="#0b1f3a"/>' +
+      '</svg>';
+  }
   var ICO_TEL = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z" fill="currentColor"/></svg>';
   var ICO_ENV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5L4 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 
@@ -96,11 +113,11 @@
   racine.id = "iaAssistant";
   racine.innerHTML =
     '<button type="button" class="ia-bulle" aria-haspopup="dialog" aria-controls="iaFenetre" aria-label="Une question ? Ouvrir l\'assistant">' +
-      '<span class="ia-etiq" aria-hidden="true">Une question ?</span><span class="ia-rond">' + ICO_BULLE + '</span></button>' +
+      '<span class="ia-etiq" aria-hidden="true">Une question ?</span><span class="ia-rond">' + mascotte("iaB", 44) + '</span></button>' +
     '<div class="ia-fond" hidden></div>' +
     '<section class="ia-fen" id="iaFenetre" role="dialog" aria-modal="false" aria-labelledby="iaTitre" hidden>' +
-      '<div class="ia-tete"><span class="ia-av">' + ICO_TAXI + '</span>' +
-        '<span><b id="iaTitre">Assistant Centrale Taxi Nice</b><small>Répond instantanément</small></span>' +
+      '<div class="ia-tete"><span class="ia-av">' + mascotte("iaT", 34) + '</span>' +
+        '<span><b id="iaTitre">Taxou, l\'assistant de la centrale</b><small>Répond instantanément</small></span>' +
         '<button type="button" class="ia-x" aria-label="Fermer l\'assistant">✕</button></div>' +
       '<p class="ia-avert">N\'écrivez ni votre nom ni d\'informations médicales. En cas d\'urgence, appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</p>' +
       '<div class="ia-fil" aria-live="polite"></div>' +
@@ -184,7 +201,7 @@
     bulle.setAttribute("aria-expanded", "true");
     if (!demarre) {
       demarre = true;
-      message("bot", "Bonjour 👋 Je réponds à vos questions sur le taxi conventionné. Choisissez une question ou écrivez la vôtre.");
+      message("bot", "Bonjour 👋 Je suis Taxou ! Je réponds à vos questions sur le taxi conventionné. Choisissez une question ou écrivez la vôtre.");
       puces(["rembourse", "documents", "vsl", "zone", "reguliers", "reserver", "horaires", "conductrice"]);
     }
     if (window.matchMedia("(min-width: 900px)").matches) champ.focus();
