@@ -2052,7 +2052,7 @@ body.ia-ouvert .ia-bulle { opacity: 0 !important; pointer-events: none !importan
 .ia-f-normal { transition: transform .35s ease; }
 .ia-perso[data-e="pense"] .ia-f-normal { transform: translate(1px, -1.4px); animation: none; }
 .ia-perso[data-e="regard"] .ia-f-normal { transform: translate(-1.6px, -.8px); animation: none; }
-#iaAssistant.ia-nuit .ia-bonnet, #iaAssistant.ia-matin-on .ia-matin { display: inline; }
+#iaAssistant.ia-matin-on .ia-matin { display: inline; }
 .ia-matin path { transform-box: fill-box; transform-origin: center; animation: iaScintille 1.8s ease-in-out infinite; }
 .ia-matin path + path { animation-delay: .6s; }
 @keyframes iaScintille { 0%, 100% { opacity: .3; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }

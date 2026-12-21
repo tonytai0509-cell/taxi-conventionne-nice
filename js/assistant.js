@@ -233,10 +233,7 @@
         '<path class="ia-b-rire" d="M18.2 25.2q2.3 3.2 4.6 0Z" fill="#c9605a" stroke="' + N + '" stroke-width=".7" stroke-linejoin="round"/>' +
         '<ellipse class="ia-b-o" cx="20.5" cy="26.2" rx="1.1" ry="1.3" fill="#c9605a" stroke="' + N + '" stroke-width=".6"/>' +
         '<path class="ia-b-dodo" d="M19.4 26h2.2" stroke="' + N + '" stroke-width=".9" stroke-linecap="round"/>' +
-        // Bonnet de nuit et étincelles du matin
-        '<g class="ia-bonnet"><path d="M11.6 12.4C13.8 6 19.8 1.6 27.6 3.4 30.4 4 32.6 6.2 33.4 8.8 31.2 7.6 29 7.8 27.8 9.4 25.6 8.2 22 7.8 18.6 9.2 16.2 10.2 13.8 11.4 11.6 12.4Z" fill="#1b3a66"/>' +
-          '<path d="M11.2 12.6C15.6 9.6 22.4 7.6 28.6 9.4" fill="none" stroke="#f7f1e1" stroke-width="2" stroke-linecap="round"/>' +
-          '<circle cx="33.6" cy="9.4" r="2" fill="#f7f1e1"/><circle cx="20" cy="5.6" r=".55" fill="#f5dc94"/><circle cx="25.4" cy="5" r=".45" fill="#f5dc94"/></g>' +
+        // Étincelles du matin
         '<g class="ia-matin" fill="#f2c14e"><path d="M31.5 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/><path d="M35 12.5l.45 1.1 1.1.45-1.1.45-.45 1.1-.45-1.1-1.1-.45 1.1-.45Z"/></g>' +
       '</svg></span>';
   }
@@ -578,7 +575,7 @@
     }
   }, 2000);
 
-  // Selon l'heure : bonnet de nuit le soir et la nuit, petites étincelles le matin.
+  // Selon l'heure : un peu plus lumineuse la nuit, petites étincelles le matin.
   var h = new Date().getHours();
   if (h >= 21 || h < 6) racine.classList.add("ia-nuit");
   else if (h >= 6 && h < 10) racine.classList.add("ia-matin-on");
