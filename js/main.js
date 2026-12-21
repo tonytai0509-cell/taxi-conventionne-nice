@@ -539,24 +539,25 @@
   }
 })();
 
-// « Enregistrer dans mes contacts » : sur Android, on ouvre directement la fiche « Nouveau contact »
-// du téléphone, déjà remplie (au lieu de télécharger un fichier). Si ça ne marche pas, le
-// navigateur retombe sur le fichier contact. Sur iPhone et ordinateur, le fichier .vcf suffit.
+// « Enregistrer dans mes contacts » : sur Android, le navigateur télécharge la fiche contact
+// avant de l'ouvrir (il ne peut pas ouvrir directement le carnet d'adresses). Un petit message
+// explique les deux gestes à faire ; sur iPhone et ordinateur, la fiche s'ouvre directement.
 (function () {
   if (!/Android/i.test(navigator.userAgent)) return;
-  var vcf = location.origin + "/centrale-taxi-nice.vcf";
-  var intent = "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
-    "S.name=" + encodeURIComponent("Centrale Taxi Nice") + ";" +
-    "S.phone=" + encodeURIComponent("+33448472484") + ";" +
-    "i.phone_type=3;" +
-    "S.company=" + encodeURIComponent("Taxi conventionné CPAM 7j/7") + ";" +
-    "S.notes=" + encodeURIComponent("Réservation par téléphone ou sur taxi-conventionne06.fr") + ";" +
-    "S.browser_fallback_url=" + encodeURIComponent(vcf) + ";end";
+  var bulle = null, minuteur = null;
   document.addEventListener("click", function (e) {
     var lien = e.target.closest && e.target.closest("[data-vcard]");
     if (!lien) return;
-    e.preventDefault();
-    window.location.href = intent;
+    if (!bulle) {
+      bulle = document.createElement("div");
+      bulle.className = "aide-vcard";
+      bulle.setAttribute("role", "status");
+      bulle.innerHTML = "<b>Presque fini !</b> Touchez <em>Télécharger</em>, puis <em>Ouvrir</em> : la centrale s'ajoute à vos contacts.";
+      document.body.appendChild(bulle);
+    }
+    bulle.classList.remove("visible"); void bulle.offsetWidth; bulle.classList.add("visible");
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () { bulle.classList.remove("visible"); }, 9000);
   });
 })();
 

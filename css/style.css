@@ -2127,3 +2127,9 @@ body.ia-ouvert .ia-doigt, body.resa-ouverte .ia-doigt { display: none !important
 .toast-vcard-btn { flex: none; padding: 10px 14px; border-radius: 999px; background: linear-gradient(180deg, #f0d48a, #c8a24a); color: #0b1f3a; font-weight: 800; font-size: 13px; text-decoration: none; }
 .toast-vcard-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
 @media (min-width: 901px) { .toast-vcard { bottom: 28px; left: 28px; right: auto; margin: 0; } }
+.aide-vcard { position: fixed; left: 12px; right: 12px; top: 84px; z-index: 80; max-width: 440px; margin: 0 auto; padding: 12px 16px; border-radius: 16px;
+  background: #fff; color: var(--navy-900); font-size: 13.5px; line-height: 1.4; box-shadow: 0 18px 40px -16px rgba(7,26,51,.55), inset 0 0 0 1px #d7ae55;
+  opacity: 0; transform: translateY(-12px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+.aide-vcard.visible { opacity: 1; transform: none; }
+.aide-vcard b { color: #b8903c; }
+.aide-vcard em { font-style: normal; font-weight: 700; }
