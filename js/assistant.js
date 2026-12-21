@@ -60,32 +60,65 @@
     }
   };
 
-  // Mots-clés (sans accents, en minuscules) pour la case « Écrivez votre question ».
+  // DEBUT-RECHERCHE
+  // Mots-clés et synonymes (sans accents, en minuscules) pour la case « Écrivez votre question ».
+  // Les expressions de plusieurs mots sont cherchées telles quelles ; les mots seuls tolèrent
+  // les fautes de frappe (1 lettre d'écart à partir de 6 lettres, 2 à partir de 8).
   var MOTS = [
-    ["urgence", ["urgence", "urgent", "malaise", "douleur", "respire", "samu", "pompier", "accident", "saigne", "inconscient"]],
-    ["conductrice", ["femme", "conductrice", "chauffeuse", "dame"]],
-    ["vsl", ["vsl", "ambulance", "vehicule sanitaire"]],
-    ["tarif", ["prix", "tarif", "combien", "cout", "coute", "payer", "paye", "avance", "tiers payant", "cher", "facture"]],
-    ["documents", ["document", "papier", "prescription", "ordonnance", "bon de transport", "vitale", "accord prealable", "cerfa", "mutuelle"]],
-    ["reguliers", ["dialyse", "chimio", "radio", "seance", "regulier", "serie", "cure", "chaque semaine", "plusieurs fois"]],
-    ["rembourse", ["rembours", "pris en charge", "prise en charge", "cpam", "secu", "assurance maladie", "ald", "100"]],
-    ["horaires", ["horaire", "heure", "nuit", "dimanche", "week", "ferie", "ouvert", "dispo", "matin", "soir", "7j"]],
-    ["zone", ["ville", "zone", "hopital", "clinique", "pasteur", "archet", "lacassagne", "saint george", "sources", "cannes", "antibes", "grasse", "menton", "cagnes", "saint laurent", "aeroport", "monaco", "var", "nice"]],
-    ["reserver", ["reserv", "commander", "rendez", "appeler", "telephone", "whatsapp", "contact", "joindre", "course"]]
+    ["urgence", ["urgence", "urgent", "urgente", "malaise", "douleur", "douleurs", "respire", "respirer", "respiration", "samu", "pompier", "pompiers", "accident", "saigne", "saignement", "inconscient", "evanoui", "evanouie", "avc", "crise cardiaque", "mal a la poitrine", "je meurs", "au secours"]],
+    ["conductrice", ["femme", "conductrice", "chauffeuse", "chauffeur femme", "une dame", "feminin", "feminine"]],
+    ["vsl", ["vsl", "ambulance", "ambulancier", "vehicule sanitaire", "sanitaire", "allonge", "allongee", "brancard"]],
+    ["rembourse", ["rembours", "rembourse", "remboursement", "pris en charge", "prise en charge", "cpam", "secu", "securite sociale", "assurance maladie", "ald", "100", "conventionne", "conventionnee", "caisse", "ameli", "longue maladie"]],
+    ["tarif", ["prix", "tarif", "tarifs", "combien", "cout", "coute", "couter", "payer", "paye", "paie", "avance", "avancer", "tiers payant", "cher", "facture", "gratuit", "gratuite", "euro", "euros", "argent", "devis", "estimation", "rien a payer", "ca coute"]],
+    ["documents", ["document", "documents", "papier", "papiers", "prescription", "prescrire", "prescrit", "ordonnance", "bon de transport", "bons de transport", "vitale", "accord prealable", "entente prealable", "cerfa", "mutuelle", "attestation", "formulaire", "justificatif", "amener", "apporter", "fournir", "quoi prendre", "papier du medecin", "mot du medecin"]],
+    ["reguliers", ["dialyse", "dialise", "dializ", "dialyses", "dialyse", "hemodialyse", "chimio", "chimiotherapie", "radio", "radiotherapie", "rayons", "seance", "seances", "regulier", "reguliers", "reguliere", "serie", "cure", "cures", "chaque semaine", "plusieurs fois", "tous les jours", "recurrent", "kine", "kinesitherapie", "reeducation", "traitement", "protontherapie"]],
+    ["horaires", ["horaire", "horaires", "heure", "heures", "nuit", "dimanche", "samedi", "week", "weekend", "ferie", "feries", "ouvert", "ouverte", "dispo", "disponible", "disponibilite", "matin", "soir", "7j", "tard", "tot", "noel", "toute la journee", "24h"]],
+    ["zone", ["ville", "villes", "zone", "secteur", "hopital", "hopitaux", "clinique", "cliniques", "pasteur", "archet", "lacassagne", "saint george", "st george", "sources", "cannes", "antibes", "grasse", "menton", "cagnes", "saint laurent", "st laurent", "slv", "aeroport", "gare", "monaco", "var", "nice", "cimiez", "alpes maritimes", "vence", "villefranche", "beaulieu", "cannet", "mandelieu", "carros", "loin", "jusqu"]],
+    ["reserver", ["reserv", "reserver", "reservation", "commander", "rendez vous", "rdv", "appeler", "appel", "telephone", "numero", "whatsapp", "contact", "contacter", "joindre", "course", "prendre un taxi", "besoin d un taxi", "venir me chercher", "me chercher", "annuler", "modifier"]]
   ];
 
   function sansAccents(s) {
-    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  // Distance entre deux mots (lettres en trop, en moins, changées ou inversées).
+  function ecart(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        var c = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  }
+  function motProche(mot, cle) {
+    if (mot === cle) return true;
+    if (cle.length >= 4 && mot.indexOf(cle) === 0) return true;
+    var tol = cle.length >= 8 ? 2 : cle.length >= 6 ? 1 : 0;
+    if (!tol || mot.length < 5) return false;
+    if (Math.abs(mot.length - cle.length) <= tol && ecart(mot, cle) <= tol) return true;
+    if (mot.length > cle.length && ecart(mot.slice(0, cle.length), cle) <= tol) return true;
+    return false;
   }
   function trouver(texte) {
     var t = " " + sansAccents(texte) + " ";
+    var mots = t.trim().split(" ");
+    var meilleur = null, score = 0;
     for (var i = 0; i < MOTS.length; i++) {
-      for (var j = 0; j < MOTS[i][1].length; j++) {
-        if (t.indexOf(MOTS[i][1][j]) !== -1) return MOTS[i][0];
-      }
+      var n = 0;
+      MOTS[i][1].forEach(function (cle) {
+        if (cle.indexOf(" ") !== -1) { if (t.indexOf(" " + cle + " ") !== -1 || t.indexOf(" " + cle) !== -1 && cle.length > 8) n++; return; }
+        for (var k = 0; k < mots.length; k++) { if (motProche(mots[k], cle)) { n++; return; } }
+      });
+      if (i === 0 && n) return "urgence";
+      if (n > score) { score = n; meilleur = MOTS[i][0]; }
     }
-    return null;
+    return meilleur;
   }
+  // FIN-RECHERCHE
 
   // Lémy, la petite assistante : une goutte de lumière dorée, qui flotte et cligne des yeux.
   function mascotte(cls) {
