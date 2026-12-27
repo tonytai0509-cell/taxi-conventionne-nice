@@ -27,7 +27,7 @@
     fauteuil: "Je suis en fauteuil roulant",
     attente: "Le chauffeur m'attend pendant les soins ?",
     paiement: "Comment payer ?",
-    nonmedical: "Faites-vous des courses non médicales ?",
+    nonmedical: "Faites-vous des courses privées ?",
     aeroport: "Aéroport ou gare ?",
     facture: "Facture pour ma mutuelle",
     enfant: "Siège enfant",
@@ -56,12 +56,12 @@
       suite: ["documents", "rembourse"]
     },
     reserver: {
-      t: "Deux possibilités :<br>• par <b>téléphone</b> au " + TEL_AFF + " ;<br>• <b>en ligne</b>, sans compte, en moins de deux minutes.<br><br>La centrale vous recontacte pour confirmer la course.",
-      suite: ["documents", "horaires"]
+      t: "Deux possibilités :<br>• par <b>téléphone</b> au " + TEL_AFF + " ;<br>• <b>en ligne</b>, sans compte, en moins de deux minutes.<br><br>La centrale vous recontacte pour confirmer la course. Trajet médical ou course privée, c'est la même simplicité.",
+      suite: ["documents", "nonmedical", "horaires"]
     },
     horaires: {
-      t: "La centrale est disponible <b>7j/7</b>. Pour un rendez-vous médical, pensez à réserver à l'avance, surtout pour les trajets réguliers.",
-      suite: ["reserver", "zone"]
+      t: "La centrale est disponible <b>7j/7</b>, pour vos trajets médicaux comme pour vos <b>courses privées</b>. Pour un rendez-vous médical, pensez à réserver à l'avance, surtout pour les trajets réguliers.",
+      suite: ["reserver", "nonmedical", "zone"]
     },
     conductrice: {
       t: "C'est possible avec nos partenaires, sous réserve de disponibilité. Précisez-le simplement en appelant la centrale.",
@@ -149,7 +149,7 @@
     ["annuler", ["annuler", "annulation", "annule", "modifier", "modification", "changer", "decaler", "reporter", "empechement", "empeche"]],
     ["distance", ["longue distance", "long trajet", "loin", "km", "kilometre", "kilometres", "marseille", "lyon", "paris", "toulon", "montpellier", "italie", "autre region", "autre departement"]],
     ["aeroport", ["aeroport", "gare", "port", "train", "avion", "vol", "tgv", "terminal", "croisiere", "bateau"]],
-    ["nonmedical", ["non medical", "non medicale", "non medicales", "pas medical", "hotel", "hotels", "entreprise", "entreprises", "societe", "touriste", "touristes", "soiree", "restaurant", "mariage", "loisir", "course classique", "taxi normal", "taxi classique", "particulier"]],
+    ["nonmedical", ["prive", "privee", "privees", "prives", "course privee", "courses privees", "non medical", "non medicale", "non medicales", "pas medical", "hotel", "hotels", "entreprise", "entreprises", "societe", "touriste", "touristes", "soiree", "restaurant", "mariage", "loisir", "course classique", "taxi normal", "taxi classique", "particulier"]],
     ["horaires", ["horaire", "horaires", "heure", "heures", "nuit", "dimanche", "samedi", "week", "weekend", "ferie", "feries", "ouvert", "ouverte", "dispo", "disponible", "disponibilite", "matin", "soir", "7j", "tard", "tot", "noel", "toute la journee", "24h"]],
     ["zone", ["ville", "villes", "zone", "secteur", "hopital", "hopitaux", "clinique", "cliniques", "pasteur", "archet", "lacassagne", "saint george", "st george", "sources", "cannes", "antibes", "grasse", "menton", "cagnes", "saint laurent", "st laurent", "slv", "monaco", "var", "nice", "cimiez", "alpes maritimes", "vence", "villefranche", "beaulieu", "cannet", "mandelieu", "carros", "jusqu"]],
     ["chauffeurs", ["chauffeur", "chauffeurs", "conducteur", "conducteurs", "qui conduit", "professionnel", "professionnels", "serieux", "agree", "agrees", "confiance"]],
@@ -319,7 +319,7 @@
     a.className = "ia-accueil";
     a.innerHTML = '<span class="ia-accueil-perso">' + mascotte("ia-perso-accueil") + '<span class="ia-ombre"></span></span>' +
       '<p class="ia-accueil-titre">Bonjour, je suis Lémy 👋</p>' +
-      '<p class="ia-accueil-txt">Je réponds à vos questions sur le taxi conventionné. Touchez un sujet ou écrivez votre question.</p>';
+      '<p class="ia-accueil-txt">Je réponds à vos questions sur nos taxis, conventionnés et privés. Touchez un sujet ou écrivez votre question.</p>';
     var g = document.createElement("div");
     g.className = "ia-grille ia-puces";
     CARTES.forEach(function (c) {
@@ -378,7 +378,7 @@
         return;
       }
       if (!id) {
-        message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7." + actions(true));
+        message("bot", "Je n'ai pas de réponse toute prête à cette question. La centrale vous répond directement au <b>" + TEL_AFF + "</b>, 7j/7, pour les trajets médicaux comme pour les courses privées." + actions(true));
         puces(["rembourse", "documents", "zone", "plus"]);
         caler();
         return;
