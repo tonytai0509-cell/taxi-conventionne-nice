@@ -590,18 +590,34 @@
   // Après le chargement de la page (pour ne pas la ralentir), le formulaire se prépare en fond.
   if (document.readyState === "complete") setTimeout(precharger, 1500);
   else window.addEventListener("load", function () { setTimeout(precharger, 1500); });
+  var resaEnvoyee = false;
   fenetre.addEventListener("close", function () {
     document.body.classList.remove("resa-ouverte");
-    proposerContact();
+    proposerContact(resaEnvoyee);
+    if (resaEnvoyee) { resaEnvoyee = false; cadre.setAttribute("src", URL_CAREE); }
+  });
+  // Demande envoyée chez Caree : le visiteur touche « Revenir sur le site », la page merci.html
+  // s'ouvre dans la fenêtre et nous prévient. On compte la conversion Google Ads « demande »
+  // (une fois par visite), on ferme la fenêtre et on affiche le remerciement.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "resa-envoyee") return;
+    var deja = false;
+    try { deja = !!sessionStorage.getItem("conversion-demande"); sessionStorage.setItem("conversion-demande", "1"); } catch (err) {}
+    var cible = (window.ADS_CONVERSIONS || {}).demande;
+    if (!deja && cible && typeof gtag === "function") gtag("event", "conversion", { send_to: cible, value: 1.0, currency: "EUR" });
+    resaEnvoyee = true;
+    if (fenetre.open) fenetre.close();
   });
   // Après la réservation : une petite carte propose d'enregistrer la centrale dans les contacts
   // (une fois par visite). Le fichier contact s'ouvre directement dans le carnet du téléphone.
-  function proposerContact() {
-    try { if (sessionStorage.getItem("vcard-proposee")) return; sessionStorage.setItem("vcard-proposee", "1"); } catch (e) {}
+  function proposerContact(envoyee) {
+    try { if (sessionStorage.getItem("vcard-proposee") && !envoyee) return; sessionStorage.setItem("vcard-proposee", "1"); } catch (e) {}
     var t = document.createElement("div");
     t.className = "toast-vcard";
     t.setAttribute("role", "status");
-    t.innerHTML = '<span class="toast-vcard-txt"><b>Gardez notre numéro</b>Enregistrez la centrale dans vos contacts pour vos prochains trajets.</span>' +
+    var titre = envoyee ? "✔ Demande envoyée !" : "Gardez notre numéro";
+    var phrase = envoyee ? "La centrale vous rappelle pour confirmer. Enregistrez notre numéro pour vos prochains trajets." : "Enregistrez la centrale dans vos contacts pour vos prochains trajets.";
+    t.innerHTML = '<span class="toast-vcard-txt"><b>' + titre + '</b>' + phrase + '</span>' +
       '<a class="toast-vcard-btn" href="centrale-taxi-nice.vcf" data-vcard>Enregistrer</a>' +
       '<button type="button" class="toast-vcard-x" aria-label="Fermer">✕</button>';
     document.body.appendChild(t);

@@ -2133,3 +2133,18 @@ body.ia-ouvert .ia-doigt, body.resa-ouverte .ia-doigt { display: none !important
 .aide-vcard.visible { opacity: 1; transform: none; }
 .aide-vcard b { color: #b8903c; }
 .aide-vcard em { font-style: normal; font-weight: 700; }
+
+/* ===== Page « Demande envoyée » (retour de Caree) ===== */
+.merci-page { padding: 56px 0 72px; background: var(--paper-alt); }
+.merci-carte { max-width: 560px; width: calc(100% - 32px); margin: 0 auto; text-align: center; background: #fff; border-radius: 24px; padding: 36px 24px 30px;
+  box-shadow: 0 20px 44px -26px rgba(7,26,51,.45), inset 0 0 0 1px #ece4d0; }
+.merci-ok { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; color: #0b1f3a;
+  background: linear-gradient(160deg, #f2d690, #c8a24a); box-shadow: 0 0 0 8px #fff8e6, 0 12px 28px -12px rgba(200,162,74,.8); margin-bottom: 18px; }
+.merci-carte h1 { font-size: clamp(1.4rem, 4vw, 1.9rem); color: var(--navy-900); margin: 0 0 10px; }
+.merci-carte p { color: var(--ink-soft); margin: 0 auto 22px; max-width: 36ch; }
+.merci-actions { display: grid; gap: 10px; }
+.merci-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 18px; border-radius: 999px; font-weight: 700;
+  text-decoration: none; color: var(--navy-900); background: #fff; box-shadow: inset 0 0 0 1.5px #d7ae55; }
+.merci-btn-or { background: linear-gradient(180deg, #f0d48a, #c8a24a); box-shadow: none; }
+.merci-retour { display: inline-block; margin-top: 18px; font-size: .9rem; color: var(--navy-800); text-decoration: underline; text-decoration-color: rgba(200,162,74,.7); text-underline-offset: 3px; }
+.merci-cadre .site-header, .merci-cadre .site-footer, .merci-cadre .mobile-action-bar, .merci-cadre #iaAssistant { display: none !important; }
